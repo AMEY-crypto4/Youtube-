@@ -1,0 +1,43 @@
+name: Weekly health check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"          # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AUTOPUBLISH: ${{ vars.AUTOPUBLISH }}
+      PUBLISH_KILL: ${{ vars.PUBLISH_KILL }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+      PUBLISH_TZ: ${{ vars.PUBLISH_TZ }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -c requirements.lock
+      - name: Dependency vulnerability scan
+        id: audit
+        continue-on-error: true
+        run: pip install pip-audit && pip-audit -r requirements.lock --no-deps
+      - name: Pipeline health
+        id: doctor
+        continue-on-error: true
+        run: python -m autopilot doctor | tee doctor.txt
+      - name: Open an issue when something needs attention
+        if: steps.audit.outcome == 'failure' || steps.doctor.outcome == 'failure'
+        run: |
+          title="Weekly health check found problems"
+          if [ -n "$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')" ]; then exit 0; fi
+          gh issue create --title "$title" --body "See ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Doctor output:
+          $(grep -E '^(WARN|ERROR)' doctor.txt || true)"
