@@ -1,0 +1,21 @@
+id: facts-geography-002
+topic: facts
+subtopic: Geography
+hook: Canada has the longest coastline of any country.
+points:
+- Canada's coastline measures over 200,000 kilometres.
+- That is more than any other country on Earth.
+- 'It borders three oceans: the Atlantic, the Pacific and the Arctic.'
+sources:
+- 'Britannica: Canada'
+- 'CIA World Factbook: Canada'
+tags:
+- canada
+- coastline
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Have you ever visited a coastline that felt endless?

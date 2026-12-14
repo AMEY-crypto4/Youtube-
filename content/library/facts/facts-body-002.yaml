@@ -1,0 +1,21 @@
+id: facts-body-002
+topic: facts
+subtopic: Human Body
+hook: Your heart beats about 100,000 times a day.
+points:
+- A resting adult heart beats roughly 60 to 100 times a minute.
+- That adds up to around 100,000 beats every day.
+- Over a lifetime that is billions of beats, without a single break.
+sources:
+- 'Britannica: Human heart'
+- 'American Heart Association: All about heart rate'
+tags:
+- heart
+- body
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: When did you last feel your own pulse?

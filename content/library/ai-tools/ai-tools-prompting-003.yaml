@@ -1,0 +1,18 @@
+id: ai-tools-prompting-003
+topic: ai-tools
+subtopic: Prompting
+hook: Show your AI an example of what you want.
+points:
+- Paste one sample of the style, length or format you like.
+- 'Then say: match this format for my topic.'
+- Examples usually steer the answer better than a long description.
+tags:
+- prompting
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What example would you give your AI today?

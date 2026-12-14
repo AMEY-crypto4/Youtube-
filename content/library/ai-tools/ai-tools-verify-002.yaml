@@ -1,0 +1,18 @@
+id: ai-tools-verify-002
+topic: ai-tools
+subtopic: Verifying
+hook: Always open the links your AI gives you.
+points:
+- AI tools can produce sources that look real but do not exist.
+- Open every link and check that it says what the AI claims.
+- If you cannot find the source, treat the claim as unverified.
+tags:
+- verify
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Have you ever caught an AI inventing a source?
