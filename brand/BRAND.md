@@ -6,7 +6,7 @@ Everything visual comes from `brand/brand.yaml`. Change a value there and every 
 
 | | |
 |---|---|
-| Name / handle | Set in `brand.name`, `brand.handle` (placeholders until you choose) |
+| Name / handle | **Curio Daily** / `@curiodaily` (set in `brand.name`, `brand.handle`) |
 | Logo | `brand/logo.png` if present (square, transparent PNG); otherwise a monogram circle from `brand.short_name` |
 | Tagline | "One real thing worth learning, every day." |
 | Fonts | Poppins Bold (headlines), SemiBold (carousel points, video lines), Regular (body, notes). SIL Open Font License, bundled in `brand/fonts/` |

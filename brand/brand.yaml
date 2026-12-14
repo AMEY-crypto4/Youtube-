@@ -4,9 +4,9 @@
 # colours, fonts, handles or CTAs.
 # ============================================================================
 brand:
-  name: "BRAND NAME"            # TODO: replace with your channel name
-  short_name: "B"               # monogram letter(s) shown if brand/logo.png is absent
-  handle: "@yourhandle"         # TODO: replace with your handle (same on every platform)
+  name: "Curio Daily"
+  short_name: "C"               # monogram letter(s) shown if brand/logo.png is absent
+  handle: "@curiodaily"         # use the same handle on every platform
   tagline: "One real thing worth learning, every day."
   # Drop a square transparent PNG at brand/logo.png to replace the monogram.
 
