@@ -70,6 +70,8 @@ The `Daily publish` workflow (`.github/workflows/daily.yml`):
 
 ## 5. Go-live checklist
 
+Until `AUTOPUBLISH` is `true`, the **scheduled** run does not start at all (no failure emails while you are still setting up). Manual runs always work.
+
 Do these once, in order. Steps 1-3 and 6 are done at github.com in a phone browser if needed.
 
 - [ ] **Brand:** edit `brand/brand.yaml`: `brand.name`, `brand.handle`. Optionally add `brand/logo.png` (square, transparent). Run `python -m autopilot brand-sheet` and look at `brand/preview.png`.

@@ -20,6 +20,9 @@ permissions:
 
 jobs:
   publish:
+    # Scheduled runs stay silent until you go live (repo variable AUTOPUBLISH=true).
+    # Manual runs (workflow_dispatch) always work, and default to a dry run.
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
