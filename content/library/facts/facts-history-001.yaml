@@ -1,0 +1,21 @@
+id: facts-history-001
+topic: facts
+subtopic: History
+hook: Oxford University is older than the Aztec Empire.
+points:
+- Teaching at Oxford is documented as early as the year 1096.
+- The Aztec city of Tenochtitlan was founded in 1325.
+- So Oxford was already about 230 years old when that city began.
+sources:
+- 'University of Oxford: History of the University'
+tags:
+- history
+- oxford
+- aztec
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the most surprising date comparison you have heard?

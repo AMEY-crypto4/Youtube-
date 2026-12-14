@@ -1,0 +1,21 @@
+id: facts-geography-001
+topic: facts
+subtopic: Geography
+hook: Russia spans 11 different time zones.
+points:
+- From Kaliningrad in the west to Kamchatka in the east, clocks differ by 10 hours.
+- When it is 8 AM in Kamchatka, it is 10 PM the previous night in Kaliningrad.
+- France has even more time zones if you count its overseas territories.
+sources:
+- 'Britannica: Russia'
+tags:
+- geography
+- russia
+- timezones
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which country or place would you like a fact about next?

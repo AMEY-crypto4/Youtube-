@@ -1,0 +1,21 @@
+id: money-compounding-001
+topic: money
+subtopic: Investing Basics
+hook: The Rule of 72 estimates when your money doubles.
+points:
+- Divide 72 by the yearly return percentage.
+- At 8% a year, 72 ÷ 8 = about 9 years to double.
+- At 6% a year, it takes about 12 years.
+- It is a quick estimate, and real returns are never guaranteed.
+sources:
+- 'Investopedia: Rule of 72'
+tags:
+- ruleof72
+- compoundinterest
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What return rate do you use when you plan? Tell us below.

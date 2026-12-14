@@ -1,0 +1,21 @@
+id: facts-animals-001
+topic: facts
+subtopic: Animals
+hook: An octopus has three hearts and blue blood.
+points:
+- Two hearts pump blood through the gills.
+- The third heart pumps blood around the rest of the body.
+- Its blood looks blue because it carries oxygen with a copper-based protein called hemocyanin.
+sources:
+- 'Britannica: Octopus'
+tags:
+- animals
+- octopus
+- ocean
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the strangest animal fact you know?

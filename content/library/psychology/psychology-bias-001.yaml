@@ -1,0 +1,21 @@
+id: psychology-bias-001
+topic: psychology
+subtopic: Cognitive Bias
+hook: 'The spotlight effect: people notice you far less than you think.'
+points:
+- In a 2000 Cornell study, students wore an embarrassing T-shirt into a room of peers.
+- They guessed about half the room would notice it.
+- In reality only about a quarter did.
+- 'Next time you worry about a small mistake, remember: everyone is busy worrying about themselves.'
+sources:
+- Gilovich, Medvec & Savitsky (2000), Journal of Personality and Social Psychology
+tags:
+- spotlighteffect
+- bias
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: When did you last worry that everyone noticed something small?

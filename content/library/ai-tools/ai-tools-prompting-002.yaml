@@ -1,0 +1,19 @@
+id: ai-tools-prompting-002
+topic: ai-tools
+subtopic: AI Prompting
+hook: Ask your AI to interview you before it writes.
+points:
+- 'Say: ''Before you start, ask me five questions about this.'''
+- Your answers give it the context it would otherwise have to guess.
+- The result sounds like you, not like a generic template.
+- Great for emails, bios, plans and presentations.
+tags:
+- prompting
+- writing
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What would you ask an AI to interview you about first?

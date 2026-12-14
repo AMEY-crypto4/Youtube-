@@ -1,0 +1,21 @@
+id: facts-space-001
+topic: facts
+subtopic: Space
+hook: A day on Venus is longer than its year.
+points:
+- Venus spins so slowly that one full rotation takes about 243 Earth days.
+- It circles the Sun in only about 225 Earth days.
+- So one Venus day lasts longer than one Venus year.
+sources:
+- 'NASA Science: Venus facts'
+tags:
+- space
+- venus
+- astronomy
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which planet's day or year surprises you most?
