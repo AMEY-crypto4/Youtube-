@@ -1,0 +1,21 @@
+id: psychology-bias-008
+topic: psychology
+subtopic: Biases
+hook: 'The mere exposure effect: familiarity breeds liking.'
+points:
+- Robert Zajonc (1968) showed that repeated exposure to something neutral can raise liking for it.
+- A later meta-analysis by Bornstein (1989) found the effect across many studies.
+- It helps explain why songs and brands grow on us.
+sources:
+- Zajonc (1968), Journal of Personality and Social Psychology
+- Bornstein (1989), Psychological Bulletin
+tags:
+- bias
+- liking
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What did you once dislike but now love?

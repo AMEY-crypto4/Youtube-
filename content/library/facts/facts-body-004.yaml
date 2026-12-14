@@ -1,0 +1,21 @@
+id: facts-body-004
+topic: facts
+subtopic: Human Body
+hook: Red blood cells live for about 120 days.
+points:
+- Red blood cells carry oxygen around your body.
+- Each one survives roughly 120 days.
+- Your body makes new ones all the time, in the bone marrow.
+sources:
+- 'Britannica: Red blood cell'
+- 'Cleveland Clinic: Red Blood Cells'
+tags:
+- blood
+- body
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Did you know your blood renews itself like this?

@@ -1,0 +1,20 @@
+id: psychology-memory-004
+topic: psychology
+subtopic: Memory
+hook: 'The peak-end rule: we judge experiences by their high point and ending.'
+points:
+- Kahneman and colleagues (1993) had people hold a hand in cold water.
+- Many preferred a longer trial that ended slightly less painfully.
+- We remember the peak and the end more than the total length.
+sources:
+- Kahneman et al. (1993), Psychological Science
+tags:
+- memory
+- experience
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What ending would improve your next meeting?

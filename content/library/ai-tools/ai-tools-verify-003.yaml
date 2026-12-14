@@ -1,0 +1,18 @@
+id: ai-tools-verify-003
+topic: ai-tools
+subtopic: Verifying
+hook: Double-check AI's maths, dates and quotes.
+points:
+- AI can make arithmetic and date errors while sounding confident.
+- Quotes may be misattributed or invented.
+- Confirm numbers with a calculator and quotes with the original source.
+tags:
+- verify
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What was the last AI mistake you caught?

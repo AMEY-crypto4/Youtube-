@@ -1,0 +1,21 @@
+id: facts-geography-003
+topic: facts
+subtopic: Geography
+hook: Everest is 8,848.86 metres tall, as of 2020.
+points:
+- Nepal and China jointly announced the new height in December 2020.
+- It replaced earlier figures that differed by a few metres.
+- Heights are remeasured as surveying methods improve.
+sources:
+- 'Britannica: Mount Everest'
+- Nepal and China joint announcement of Everest's height (2020)
+tags:
+- everest
+- mountains
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Would you want to stand on the summit?

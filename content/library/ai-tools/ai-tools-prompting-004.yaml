@@ -1,0 +1,20 @@
+id: ai-tools-prompting-004
+topic: ai-tools
+subtopic: Prompting
+hook: Give your AI a role and some context.
+points:
+- 'Tell it who it is helping and why, for example: you are an editor helping a beginner.'
+- Add your goal and your audience.
+- Context usually makes answers more useful than a bare question.
+sources:
+- 'Anthropic documentation: Prompt engineering overview'
+tags:
+- prompting
+- context
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What context would improve your last prompt?

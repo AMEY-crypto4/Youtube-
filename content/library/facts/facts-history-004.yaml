@@ -1,0 +1,21 @@
+id: facts-history-004
+topic: facts
+subtopic: History
+hook: Apollo 11 landed on the Moon on 20 July 1969.
+points:
+- Neil Armstrong was the first person to step onto the Moon.
+- Buzz Aldrin joined him; they spent about two and a half hours outside.
+- Michael Collins stayed in orbit in the command module.
+sources:
+- 'NASA: Apollo 11 Mission Overview'
+- 'Smithsonian National Air and Space Museum: Apollo 11'
+tags:
+- apollo
+- moon
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Where were you when you first learned about the Moon landing?

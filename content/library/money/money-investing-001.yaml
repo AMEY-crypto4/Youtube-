@@ -1,0 +1,21 @@
+id: money-investing-001
+topic: money
+subtopic: Investing
+hook: Diversification means not putting all your eggs in one basket.
+points:
+- Harry Markowitz's 1952 paper Portfolio Selection formalised the idea.
+- Spreading money across different assets can reduce the impact of any one doing badly.
+- It does not guarantee a profit or protect against all loss. Educational only, not advice.
+sources:
+- Markowitz (1952), The Journal of Finance
+- 'Investor.gov: Asset Allocation and Diversification'
+tags:
+- investing
+- diversification
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Why do you think people still concentrate their money?

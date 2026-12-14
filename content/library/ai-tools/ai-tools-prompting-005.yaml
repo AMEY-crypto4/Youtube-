@@ -1,0 +1,20 @@
+id: ai-tools-prompting-005
+topic: ai-tools
+subtopic: Prompting
+hook: Break big tasks into small steps.
+points:
+- Ask for an outline first, then expand one section at a time.
+- Check each step before moving on.
+- Smaller steps are easier to correct than one huge answer.
+sources:
+- 'Anthropic documentation: Prompt engineering overview'
+tags:
+- prompting
+- steps
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What big task could you split into three steps?

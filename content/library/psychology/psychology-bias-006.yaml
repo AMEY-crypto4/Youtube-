@@ -1,0 +1,21 @@
+id: psychology-bias-006
+topic: psychology
+subtopic: Biases
+hook: 'Loss aversion: losing hurts more than winning feels good.'
+points:
+- Kahneman and Tversky's prospect theory describes this asymmetry.
+- In their studies a loss felt roughly twice as strong as an equal gain.
+- It helps explain why we hold on to things we should let go.
+sources:
+- Kahneman & Tversky (1979), Econometrica
+- Tversky & Kahneman (1992), Journal of Risk and Uncertainty
+tags:
+- bias
+- decisions
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What loss are you avoiding by not deciding?

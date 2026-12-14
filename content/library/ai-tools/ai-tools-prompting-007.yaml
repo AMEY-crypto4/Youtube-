@@ -1,0 +1,18 @@
+id: ai-tools-prompting-007
+topic: ai-tools
+subtopic: Prompting
+hook: Ask AI to explain at your level.
+points:
+- 'Say: explain this like I''m new to it.'
+- Then ask for a harder version once it clicks.
+- You can also ask it to quiz you on what it taught you.
+tags:
+- prompting
+- learning
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What topic would you like explained simply?

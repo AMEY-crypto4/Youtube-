@@ -1,0 +1,21 @@
+id: facts-animals-004
+topic: facts
+subtopic: Animals
+hook: The blue whale is the largest animal known to have lived.
+points:
+- Blue whales can grow to about 30 metres long.
+- They feed mainly on tiny shrimp-like animals called krill.
+- In feeding season they eat several tonnes of krill a day.
+sources:
+- 'NOAA Fisheries: Blue Whale'
+- 'Britannica: Blue whale'
+tags:
+- whales
+- ocean
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Have you ever seen a whale in real life?

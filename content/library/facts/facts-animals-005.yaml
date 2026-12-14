@@ -1,0 +1,21 @@
+id: facts-animals-005
+topic: facts
+subtopic: Animals
+hook: Honeybees dance to give directions.
+points:
+- A forager bee can tell the hive where food is by dancing.
+- The angle of the waggle run shows direction relative to the Sun.
+- The length of the waggle shows distance. Karl von Frisch won a Nobel Prize in 1973 for this work.
+sources:
+- 'Nobel Prize: Physiology or Medicine 1973'
+- 'Britannica: Karl von Frisch'
+tags:
+- bees
+- animals
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What other animal behaviour amazes you?

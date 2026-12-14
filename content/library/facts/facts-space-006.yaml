@@ -1,0 +1,21 @@
+id: facts-space-006
+topic: facts
+subtopic: Space
+hook: Footprints on the Moon could last a very long time.
+points:
+- The Moon has no meaningful atmosphere, so no wind or rain.
+- Nothing erodes the Apollo bootprints except rare micrometeorite impacts.
+- They sit there much as the astronauts left them.
+sources:
+- 'NASA Science: Earth''s Moon'
+- 'NASA: Apollo 11 Mission Overview'
+tags:
+- space
+- moon
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What would you leave on the Moon if you went?

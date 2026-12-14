@@ -1,0 +1,22 @@
+id: facts-geography-004
+topic: facts
+subtopic: Geography
+hook: The world's largest desert is not the Sahara.
+points:
+- A desert is defined by very little rain, not by heat.
+- Antarctica gets so little precipitation that it counts as the largest desert.
+- The Sahara is the largest hot desert.
+sources:
+- 'Britannica: Desert'
+- 'Britannica: Antarctica'
+- 'Britannica: Sahara'
+tags:
+- desert
+- antarctica
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Did that surprise you?

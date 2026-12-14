@@ -1,0 +1,21 @@
+id: money-credit-001
+topic: money
+subtopic: Credit
+hook: What goes into a FICO credit score?
+points:
+- Payment history makes up about 35% of a FICO score.
+- Amounts owed is about 30%, and length of credit history about 15%.
+- New credit and credit mix are each about 10%. Educational only, not advice.
+sources:
+- 'myFICO: What''s in my FICO Scores?'
+- 'CFPB: What is a credit score?'
+tags:
+- credit
+- score
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which of these five do you pay most attention to?

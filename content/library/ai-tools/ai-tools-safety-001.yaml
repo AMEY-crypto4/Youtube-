@@ -1,0 +1,20 @@
+id: ai-tools-safety-001
+topic: ai-tools
+subtopic: Safety
+hook: Don't paste private data into AI tools.
+points:
+- Check how a tool stores and uses what you type.
+- Leave out passwords, ID numbers and confidential work documents.
+- When unsure, remove or change the details first.
+sources:
+- 'Anthropic: Privacy Center'
+tags:
+- privacy
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What do you need to double-check before sharing with an AI?
