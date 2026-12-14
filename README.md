@@ -37,8 +37,15 @@ Needs Python 3.12+ and ffmpeg. Voiceover uses the free `edge-tts` service.
 | `approve <ids...>` / `approve --all` | Release reviewed drafts to the queue |
 | `approve --retry-failed` | Put failed items back in the queue |
 | `render <id> [--formats short post carousel text]` | Render one item to `out/` without publishing |
+| `studio import <file.csv\|json> [--dry-run]` | Bulk-create drafts (status always `draft`, all-or-nothing validation) |
+| `studio export <out.csv\|json>` | Dump selected items for spreadsheet editing |
+| `studio edit [selectors] --add-tag/--remove-tag/--add-source/--set-formats/--set field=value/--find --replace [--dry-run]` | Bulk edit drafts; never changes status, id or topic |
+| `studio render [selectors] [--formats ..]` | Bulk re-render into `out/` (default silent backend) |
+| `studio preview [selectors]` | Contact sheet of post images at `out/studio/index.html` |
 | `brand-sheet` | Regenerate `brand/preview.png` |
 | `run-daily [--dry-run] [--force]` | What the scheduled workflow runs |
+
+Studio selectors: `--ids`, `--topic`, `--status`, `--tag`, `--match` (hook substring). CSV lists use `|` as separator; points come from `point1..point5` or a `points` column.
 
 ## What each item produces
 
