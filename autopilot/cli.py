@@ -108,7 +108,7 @@ def cmd_facts(args) -> int:
                 continue
             folder = config.LIBRARY / item["topic"]
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / f"{item['id']}.yaml").write_text(yaml.safe_dump(item, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
+            content.Item(data=item, path=folder / f"{item['id']}.yaml").save()
             existing.add(item["id"])
             made.append(item["id"])
         print("created drafts:", ", ".join(made) or "(none)")
