@@ -1,0 +1,20 @@
+id: ai-tools-prompting-001
+topic: ai-tools
+subtopic: AI Prompting
+hook: Better AI answers start with a better prompt.
+points:
+- 'Tell it who to be: ''You are an experienced editor.'''
+- 'Tell it the goal and the audience: ''Summarize this for a busy manager.'''
+- 'Tell it the format: ''Use five bullet points, under 100 words.'''
+- Then edit the result. The first answer is a draft, not the final.
+tags:
+- prompting
+- chatgpt
+- claude
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the best prompt you have ever written? Share it below.

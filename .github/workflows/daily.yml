@@ -1,0 +1,86 @@
+name: Daily publish
+
+on:
+  schedule:
+    - cron: "30 3 * * *"          # 03:30 UTC every day. Change to suit your audience.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render only, do not publish"
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    # Scheduled runs stay silent until you go live (repo variable AUTOPUBLISH=true).
+    # Manual runs (workflow_dispatch) always work, and default to a dry run.
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPUBLISH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Safety switch: nothing goes live until the repo variable AUTOPUBLISH is "true".
+      AUTOPUBLISH: ${{ vars.AUTOPUBLISH }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}       # private (default) | unlisted | public
+      PUBLISH_TZ: ${{ vars.PUBLISH_TZ }}       # e.g. Asia/Kolkata (default UTC)
+      TTS_VOICE: ${{ vars.TTS_VOICE }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Render and publish today's item
+        id: run
+        run: python -m autopilot run-daily ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+
+      - name: Keep assets for manual sharing (WhatsApp, Instagram, etc.)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outbox
+          path: out/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save state (item status + publish log) back to the repo
+        if: always()
+        run: |
+          git config user.name "autopilot[bot]"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add content data
+          if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+          git commit -m "chore: update content state for $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break || sleep 5; done
+
+      - name: Open an issue if the run failed
+        if: failure()
+        run: |
+          title="Daily publish failed ($(date -u +%F))"
+          gh issue create --title "$title" --body "The daily run failed. See ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. The item was marked 'failed'. Fix the cause, then run: python -m autopilot approve --retry-failed"
+
+      - name: Warn when the content buffer is running low
+        if: always()
+        run: |
+          set +e
+          python -m autopilot status --fail-below
+          code=$?
+          if [ "$code" = "2" ]; then
+            if [ -z "$(gh issue list --state open --search 'Content runway low in:title' --json number --jq '.[0].number')" ]; then
+              gh issue create --title "Content runway low" --body "Fewer than the minimum days of approved content remain. Write more items and run: python -m autopilot approve --all"
+            fi
+          fi
+          exit 0

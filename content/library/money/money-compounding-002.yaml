@@ -1,0 +1,22 @@
+id: money-compounding-002
+topic: money
+subtopic: Investing Basics
+hook: Starting early can beat investing more later.
+points:
+- Person A invests $200 a month from age 25 to 35, then stops. That is $24,000 in total.
+- Person B waits until 35, then invests $200 a month until 65. That is $72,000 in total.
+- At an assumed 7% a year, A ends up with about $281,000 and B with about $244,000.
+- Time in the market did more work than the amount invested. Real returns will vary.
+sources:
+- Standard compound-interest formula, 7% assumed annual return, monthly contributions
+tags:
+- compoundinterest
+- startearly
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+notes: 'Computed: A 34,617 at 35 -> 280,968 at 65; B 243,994 at 65.'
+question: What age did you start saving or investing?

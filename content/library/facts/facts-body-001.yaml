@@ -1,0 +1,20 @@
+id: facts-body-001
+topic: facts
+subtopic: Human Body
+hook: Babies are born with more bones than adults.
+points:
+- A newborn has roughly 270 to 300 bones, many of them soft cartilage or separate pieces.
+- As a child grows, many of these bones fuse together.
+- An adult skeleton ends up with 206 bones.
+sources:
+- 'Britannica: Human skeleton'
+tags:
+- humanbody
+- anatomy
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which body fact would you like us to cover next?

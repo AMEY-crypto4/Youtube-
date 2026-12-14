@@ -1,0 +1,84 @@
+# ============================================================================
+# BRAND KIT - the single source of truth for how every post and video looks.
+# Change values here and every future render updates. Nothing else hard-codes
+# colours, fonts, handles or CTAs.
+# ============================================================================
+brand:
+  name: "BRAND NAME"            # TODO: replace with your channel name
+  short_name: "B"               # monogram letter(s) shown if brand/logo.png is absent
+  handle: "@yourhandle"         # TODO: replace with your handle (same on every platform)
+  tagline: "One real thing worth learning, every day."
+  # Drop a square transparent PNG at brand/logo.png to replace the monogram.
+
+colors:
+  ink: "#0F1830"                # dark text on accent
+  text: "#FFFFFF"
+  text_muted: "#D9D9EB"
+  accent: "#FFC43D"             # master accent: logo, footer, progress bar
+
+fonts:                          # Poppins, SIL Open Font License (see brand/fonts/OFL.txt)
+  bold: "brand/fonts/Poppins-Bold.ttf"
+  semibold: "brand/fonts/Poppins-SemiBold.ttf"
+  regular: "brand/fonts/Poppins-Regular.ttf"
+
+# Every topic gets its own colour world so the feed has variety, but the
+# layout, fonts, logo and footer never change, so the brand stays uniform.
+topics:
+  facts:
+    label: "Facts"
+    accent: "#4CC9F0"
+    gradient: ["#071B3A", "#1B4B91"]
+    requires_sources: true
+    hashtags: ["facts", "didyouknow", "science", "learnontiktok"]
+    disclaimer: ""
+  psychology:
+    label: "Psychology"
+    accent: "#F72585"
+    gradient: ["#1E0B3A", "#6A1B9A"]
+    requires_sources: true
+    hashtags: ["psychology", "mindset", "humanbehavior", "selfimprovement"]
+    disclaimer: ""
+  ai-tools:
+    label: "AI & Productivity"
+    accent: "#2DD4BF"
+    gradient: ["#06222B", "#0F6B75"]
+    requires_sources: false
+    hashtags: ["ai", "productivity", "aitools", "worksmarter"]
+    disclaimer: ""
+  money:
+    label: "Money Habits"
+    accent: "#A3E635"
+    gradient: ["#0C2314", "#1F6B3A"]
+    requires_sources: true
+    hashtags: ["personalfinance", "moneytips", "investing", "financialliteracy"]
+    disclaimer: "Educational content only, not financial advice."
+  motivation:
+    label: "Stoic Wisdom"
+    accent: "#FB923C"
+    gradient: ["#2A1208", "#8A3B12"]
+    requires_sources: true
+    hashtags: ["stoicism", "motivation", "mindset", "philosophy"]
+    disclaimer: ""
+
+# Closing lines. One is picked per item (deterministically) so videos end
+# consistently but not identically.
+cta_lines:
+  - "Follow for one new thing to learn every day."
+  - "Save this, and follow for a new lesson every day."
+  - "Share this with someone who loves learning."
+
+# Appended to every caption on every platform.
+caption_footer: "Follow {handle} for a new lesson every day."
+base_hashtags: ["shorts", "learn"]
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  voice: "en-US-AndrewMultilingualNeural"   # overridden by TTS_VOICE env var if set
+  rate: "+0%"
+  pad_seconds: 0.45                          # pause after each spoken line
+
+post:
+  width: 1080
+  height: 1350                               # 4:5, the best feed ratio for Instagram, Facebook, Threads

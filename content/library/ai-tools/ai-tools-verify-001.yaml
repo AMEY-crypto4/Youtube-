@@ -1,0 +1,19 @@
+id: ai-tools-verify-001
+topic: ai-tools
+subtopic: AI Safety
+hook: AI can sound completely sure and still be wrong.
+points:
+- AI tools sometimes state false facts with total confidence. This is often called hallucination.
+- Ask for sources, then open them and check.
+- Verify names, numbers and dates before you share anything.
+- Let AI help with the draft, and keep the judgment for yourself.
+tags:
+- aisafety
+- factchecking
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Has an AI ever confidently told you something wrong? What was it?

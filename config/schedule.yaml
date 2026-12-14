@@ -1,0 +1,13 @@
+# Which topic publishes on which weekday. Edit freely; the planner reads this.
+# Valid topics are the keys under `topics:` in brand/brand.yaml.
+weekly:
+  monday: facts
+  tuesday: psychology
+  wednesday: ai-tools
+  thursday: money
+  friday: motivation
+  saturday: facts
+  sunday: psychology
+
+# Warn (and open a GitHub issue) when approved content covers fewer days than this.
+min_runway_days: 7

@@ -1,0 +1,21 @@
+id: psychology-bias-002
+topic: psychology
+subtopic: Cognitive Bias
+hook: Beginners often overestimate how good they are.
+points:
+- In 1999, psychologists David Dunning and Justin Kruger tested people on logic, grammar and humour.
+- The lowest scorers tended to rate their own performance far above the truth.
+- The skills needed to do a task well are the same skills needed to judge how well you did it.
+- 'The fix: stay curious and ask for feedback early.'
+sources:
+- Kruger & Dunning (1999), Journal of Personality and Social Psychology
+tags:
+- dunningkruger
+- bias
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What skill did you think you were great at until you learned more?
