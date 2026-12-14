@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What helps your brain run at its best?
+fact_ids:
+- body-brain-energy

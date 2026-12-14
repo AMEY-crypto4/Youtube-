@@ -1,0 +1,43 @@
+topic: psychology
+subtopic: Memory
+facts:
+- id: memory-testing
+  claim: Testing yourself beats re-reading.
+  details:
+  - Roediger and Karpicke (2006) had students study a passage.
+  - Some re-read it; others practised recalling it from memory.
+  - A week later, the recall group remembered much more.
+  sources:
+  - roediger-karpicke-2006
+  tags:
+  - study
+- id: memory-misinformation
+  claim: How a question is worded can change your memory.
+  details:
+  - Loftus and Palmer (1974) showed people a film of a car crash.
+  - Those asked how fast the cars 'smashed' gave higher speeds than those asked about 'hit'.
+  - A week later, the 'smashed' group more often recalled broken glass that wasn't there.
+  sources:
+  - loftus-palmer-1974
+  tags:
+  - eyewitness
+- id: memory-peak-end
+  claim: 'The peak-end rule: we judge experiences by their high point and ending.'
+  details:
+  - Kahneman and colleagues (1993) had people hold a hand in cold water.
+  - Many preferred a longer trial that ended slightly less painfully.
+  - We remember the peak and the end more than the total length.
+  sources:
+  - kahneman-1993
+  tags:
+  - experience
+- id: memory-forgetting-curve
+  claim: We forget fast, unless we review.
+  details:
+  - Hermann Ebbinghaus studied his own memory in the 1880s.
+  - He found that newly learned material fades quickly at first, then more slowly.
+  - Reviewing at spaced intervals helps it stick.
+  sources:
+  - ebbinghaus-1885
+  tags:
+  - learning

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: How could you play your current role better?
+fact_ids:
+- stoic-actor

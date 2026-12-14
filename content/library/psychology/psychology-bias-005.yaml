@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Where have you been anchored by a price?
+fact_ids:
+- bias-anchoring

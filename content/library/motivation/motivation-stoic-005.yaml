@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: Where does your time leak away most?
+fact_ids:
+- stoic-time

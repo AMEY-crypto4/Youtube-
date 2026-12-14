@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What did you once dislike but now love?
+fact_ids:
+- bias-mere-exposure

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Did you know index funds are this recent?
+fact_ids:
+- money-index-fund

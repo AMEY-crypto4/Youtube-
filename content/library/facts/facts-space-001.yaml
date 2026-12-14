@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which planet's day or year surprises you most?
+fact_ids:
+- space-venus-day

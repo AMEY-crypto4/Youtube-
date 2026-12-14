@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: What percentage could you set aside first?
+fact_ids:
+- money-pay-yourself-first

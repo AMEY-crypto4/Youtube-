@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What loss are you avoiding by not deciding?
+fact_ids:
+- bias-loss-aversion

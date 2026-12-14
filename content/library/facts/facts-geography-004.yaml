@@ -20,3 +20,5 @@ formats:
 - text
 status: draft
 question: Did that surprise you?
+fact_ids:
+- geography-antarctica-desert

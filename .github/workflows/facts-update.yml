@@ -1,0 +1,60 @@
+name: Update fact bank
+
+# The "update button": Actions > Update fact bank > Run workflow.
+# It re-visits every source, flags pages that changed, and (if ANTHROPIC_API_KEY is set)
+# proposes NEW candidate facts into content/facts/_inbox/. Candidates are never added to
+# the bank automatically: the workflow opens a pull request for you to review.
+on:
+  workflow_dispatch:
+    inputs:
+      propose:
+        description: "Ask Claude for new candidate facts from changed pages (needs ANTHROPIC_API_KEY secret)"
+        type: boolean
+        default: true
+      all_sources:
+        description: "Propose from every source, not only changed or new ones"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays 03:00 UTC; delete these two lines to make it manual-only
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Refresh sources
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          args=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.propose }}" = "true" ]; then args="--propose"; fi
+          if [ "${{ inputs.all_sources }}" = "true" ]; then args="$args --all"; fi
+          python -m autopilot facts update $args | tee update.log
+      - run: python -m autopilot validate
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard -- content data)" ]; then
+            echo "Nothing new."; exit 0
+          fi
+          branch="facts-update-$(date +%Y%m%d-%H%M%S)"
+          git config user.name "curio-daily-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add content data
+          git commit -m "Fact bank update: link checks and new candidates"
+          git push -u origin "$branch"
+          gh pr create --draft --base main --head "$branch" \
+            --title "Fact bank update $(date +%Y-%m-%d)" \
+            --body "$(printf 'Automated source refresh.\n\n```\n%s\n```\n\nNew candidates (if any) are in `content/facts/_inbox/`. Check each against its source quote before moving it into the bank. Nothing here is approved.' "$(cat update.log)")"

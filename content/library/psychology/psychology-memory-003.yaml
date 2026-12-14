@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: How reliable do you think your own memories are?
+fact_ids:
+- memory-misinformation

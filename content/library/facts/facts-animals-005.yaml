@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What other animal behaviour amazes you?
+fact_ids:
+- animals-bee-dance

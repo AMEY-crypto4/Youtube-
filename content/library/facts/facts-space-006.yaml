@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What would you leave on the Moon if you went?
+fact_ids:
+- space-moon-footprints

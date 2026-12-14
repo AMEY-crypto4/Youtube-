@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which planet would you most like to see up close?
+fact_ids:
+- space-jupiter-spot

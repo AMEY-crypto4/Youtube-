@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: What would you do with an extra 8 minutes of sunlight?
+fact_ids:
+- space-sunlight-time

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What obstacle is in your way right now?
+fact_ids:
+- stoic-obstacle

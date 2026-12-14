@@ -1,0 +1,23 @@
+topic: money
+subtopic: Investing
+facts:
+- id: money-diversification
+  claim: Diversification means not putting all your eggs in one basket.
+  details:
+  - Harry Markowitz's 1952 paper Portfolio Selection formalised the idea.
+  - Spreading money across assets can reduce the impact of any one doing badly.
+  - It does not guarantee profit or protect against loss. Educational only, not advice.
+  sources:
+  - markowitz-1952
+  tags:
+  - investing
+- id: money-index-fund
+  claim: The first index fund for everyday investors launched in 1976.
+  details:
+  - John Bogle's Vanguard launched its first index mutual fund for individual investors in 1976.
+  - An index fund aims to track a market index rather than beat it.
+  - Such funds often cost less than actively managed ones. Educational only, not advice.
+  sources:
+  - vanguard-history
+  tags:
+  - investing

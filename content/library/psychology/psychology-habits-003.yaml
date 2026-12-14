@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which habit would you like to swap for a better one?
+fact_ids:
+- habits-43-percent

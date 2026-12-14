@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What is the most beautiful lake you have seen?
+fact_ids:
+- geography-baikal

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What are you resisting that you could accept?
+fact_ids:
+- stoic-fate

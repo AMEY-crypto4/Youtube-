@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Have you ever visited a coastline that felt endless?
+fact_ids:
+- geography-canada-coast

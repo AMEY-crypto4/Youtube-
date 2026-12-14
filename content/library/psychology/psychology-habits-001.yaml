@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which habit are you building right now, and what day are you on?
+fact_ids:
+- habits-66-days

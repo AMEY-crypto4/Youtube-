@@ -1,0 +1,64 @@
+topic: facts
+subtopic: Human Body
+facts:
+- id: body-bones
+  claim: Babies are born with more bones than adults.
+  details:
+  - A newborn has around 300 bones or bone parts.
+  - Many fuse together as the child grows.
+  - An adult skeleton has 206 bones.
+  sources:
+  - brit-skeleton
+  tags:
+  - bones
+- id: body-brain-energy
+  claim: Your brain uses about 20% of your energy.
+  details:
+  - The brain is only around 2% of body weight.
+  - Yet it uses roughly 20% of the energy the body burns at rest.
+  - Thinking is expensive work, even when you are sitting still.
+  sources:
+  - raichle-2002
+  - brit-brain
+  tags:
+  - brain
+- id: body-red-blood-cells
+  claim: Red blood cells live for about 120 days.
+  details:
+  - Red blood cells carry oxygen around the body.
+  - Each one survives roughly 120 days.
+  - The body makes new ones all the time, in the bone marrow.
+  sources:
+  - brit-rbc
+  tags:
+  - blood
+- id: body-skin
+  claim: Skin is your body's largest organ.
+  details:
+  - It covers the whole body and protects against germs and water loss.
+  - It also helps regulate body temperature.
+  - It is constantly renewing itself.
+  sources:
+  - brit-skin
+  tags:
+  - skin
+- id: body-heartbeats
+  claim: Your heart beats about 100,000 times a day.
+  details:
+  - A resting adult heart beats roughly 60 to 100 times a minute.
+  - That adds up to around 100,000 beats every day.
+  - Over a lifetime that is billions of beats.
+  sources:
+  - brit-heart
+  tags:
+  - heart
+- id: body-water
+  claim: Up to 60% of an adult's body is water.
+  details:
+  - Water makes up a large share of body weight.
+  - The exact share varies with age, sex and body composition.
+  - Every cell in the body needs it to work.
+  sources:
+  - usgs-water-body
+  tags:
+  - water

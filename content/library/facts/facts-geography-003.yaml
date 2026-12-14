@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Would you want to stand on the summit?
+fact_ids:
+- geography-everest

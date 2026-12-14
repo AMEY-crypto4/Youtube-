@@ -3,8 +3,7 @@ topic: psychology
 subtopic: Biases
 hook: The sunk cost fallacy keeps us stuck.
 points:
-- Arkes and Blumer (1985) found people keep investing in something because of what
-  they already spent.
+- Arkes and Blumer (1985) found people keep investing in something because of what they already spent.
 - Money, time or effort already spent cannot be recovered either way.
 - 'The better question is: knowing what I know now, would I start this today?'
 sources:
@@ -19,3 +18,5 @@ formats:
 - text
 status: draft
 question: What are you still doing only because you already started?
+fact_ids:
+- bias-sunk-cost

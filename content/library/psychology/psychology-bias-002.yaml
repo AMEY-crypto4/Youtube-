@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What skill did you think you were great at until you learned more?
+fact_ids:
+- bias-dunning-kruger

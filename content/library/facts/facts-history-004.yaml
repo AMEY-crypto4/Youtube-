@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Where were you when you first learned about the Moon landing?
+fact_ids:
+- history-apollo-11

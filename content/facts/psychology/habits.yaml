@@ -1,0 +1,33 @@
+topic: psychology
+subtopic: Habits
+facts:
+- id: habits-66-days
+  claim: Forget 21 days. A new habit takes much longer.
+  details:
+  - Lally and colleagues (2009) tracked people forming a new daily habit.
+  - It took 66 days on average to become automatic.
+  - Individual times ranged from 18 to 254 days.
+  sources:
+  - lally-2009
+  tags:
+  - habits
+- id: habits-43-percent
+  claim: About 43% of what you do each day is habit.
+  details:
+  - Wood, Quinn and Kashy (2002) had people log their daily actions.
+  - About 43% were performed almost daily in the same setting.
+  - Many happened while people were thinking about something else.
+  sources:
+  - wood-2002
+  tags:
+  - habits
+- id: habits-if-then
+  claim: A simple if-then plan makes you likelier to follow through.
+  details:
+  - Peter Gollwitzer calls these implementation intentions.
+  - 'The format is: if situation X happens, then I will do Y.'
+  - Specific plans help people reach goals more often than good intentions alone.
+  sources:
+  - gollwitzer-1999
+  tags:
+  - goals

@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: What is one thing you want to remember for good?
+fact_ids:
+- memory-forgetting-curve

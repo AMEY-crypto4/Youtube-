@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What good thing will you do today?
+fact_ids:
+- stoic-be-good

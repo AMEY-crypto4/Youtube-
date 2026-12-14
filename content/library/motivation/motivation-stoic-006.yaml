@@ -3,8 +3,7 @@ topic: motivation
 subtopic: Stoicism
 hook: 'Epictetus: it is our judgments that disturb us.'
 points:
-- Enchiridion 5 says people are troubled not by events but by their opinions about
-  them.
+- Enchiridion 5 says people are troubled not by events but by their opinions about them.
 - The event stays the same. Your view of it is the part you can change.
 - 'Pause and ask: what story am I telling myself?'
 sources:
@@ -19,3 +18,5 @@ formats:
 - text
 status: draft
 question: What story are you telling yourself about today?
+fact_ids:
+- stoic-judgments

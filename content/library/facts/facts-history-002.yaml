@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which fact about ancient history surprised you most?
+fact_ids:
+- history-cleopatra

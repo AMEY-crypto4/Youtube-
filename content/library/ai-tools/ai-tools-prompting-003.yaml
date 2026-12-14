@@ -16,3 +16,5 @@ formats:
 - text
 status: draft
 question: What example would you give your AI today?
+fact_ids:
+- ai-examples

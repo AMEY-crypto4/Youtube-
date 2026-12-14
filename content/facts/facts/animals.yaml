@@ -1,0 +1,65 @@
+topic: facts
+subtopic: Animals
+facts:
+- id: animals-octopus
+  claim: An octopus has three hearts and blue blood.
+  details:
+  - Two hearts pump blood through the gills.
+  - The third pumps blood around the rest of the body.
+  - Its blood is blue because it carries oxygen with copper-rich haemocyanin.
+  sources:
+  - brit-octopus
+  tags:
+  - octopus
+- id: animals-blue-whale
+  claim: The blue whale is the largest animal known to have lived.
+  details:
+  - Blue whales can grow to about 30 metres long.
+  - They feed mainly on tiny shrimp-like krill.
+  - In feeding season they eat several tonnes of krill a day.
+  sources:
+  - noaa-blue-whale
+  - brit-blue-whale
+  tags:
+  - whales
+- id: animals-shark-trees
+  claim: Sharks are older than trees.
+  details:
+  - The earliest sharks appeared roughly 450 million years ago.
+  - The first true forests grew around 380 million years ago.
+  - Sharks have been swimming for far longer than trees have stood.
+  sources:
+  - brit-shark
+  tags:
+  - sharks
+- id: animals-cheetah
+  claim: The cheetah is the fastest land animal.
+  details:
+  - Cheetahs can reach speeds of around 100 kilometres per hour in short bursts.
+  - They can only keep that pace for a few hundred metres.
+  - Their long, slim bodies and non-retractable claws help with grip.
+  sources:
+  - brit-cheetah
+  tags:
+  - cheetah
+- id: animals-hummingbird
+  claim: Hummingbirds can hover and even fly backwards.
+  details:
+  - Their wings beat dozens of times every second.
+  - That lets them hold still in the air to drink nectar.
+  - They can also fly backwards, which almost no other bird can do.
+  sources:
+  - brit-hummingbird
+  tags:
+  - birds
+- id: animals-bee-dance
+  claim: Honeybees dance to give directions.
+  details:
+  - A forager bee can tell the hive where food is by dancing.
+  - The angle of the waggle run shows direction relative to the Sun.
+  - Karl von Frisch won a Nobel Prize in 1973 for decoding this.
+  sources:
+  - nobel-1973
+  - brit-von-frisch
+  tags:
+  - bees

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What would change if you stopped demanding things go your way?
+fact_ids:
+- stoic-wish-as-it-is

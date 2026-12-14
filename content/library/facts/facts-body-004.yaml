@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Did you know your blood renews itself like this?
+fact_ids:
+- body-red-blood-cells

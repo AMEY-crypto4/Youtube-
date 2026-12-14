@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Have you ever seen a whale in real life?
+fact_ids:
+- animals-blue-whale

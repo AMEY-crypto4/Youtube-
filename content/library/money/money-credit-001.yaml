@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which of these five do you pay most attention to?
+fact_ids:
+- money-credit-score

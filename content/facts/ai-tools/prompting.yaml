@@ -1,0 +1,33 @@
+topic: ai-tools
+subtopic: Prompting
+facts:
+- id: ai-role-context
+  claim: Give your AI a role and some context.
+  details:
+  - Tell it who it is helping and why.
+  - Add your goal and your audience.
+  - Context usually makes answers more useful than a bare question.
+  sources:
+  - anthropic-prompting
+  tags:
+  - prompting
+- id: ai-step-by-step
+  claim: Break big tasks into small steps.
+  details:
+  - Ask for an outline first, then expand one section at a time.
+  - Check each step before moving on.
+  - Smaller steps are easier to correct than one huge answer.
+  sources:
+  - anthropic-prompting
+  tags:
+  - prompting
+- id: ai-examples
+  claim: Show your AI an example of what you want.
+  details:
+  - Paste one sample of the style, length or format you like.
+  - 'Then say: match this format for my topic.'
+  - Examples usually steer the answer better than a long description.
+  sources:
+  - anthropic-prompting
+  tags:
+  - prompting

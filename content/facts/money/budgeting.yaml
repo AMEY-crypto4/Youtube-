@@ -1,0 +1,13 @@
+topic: money
+subtopic: Budgeting
+facts:
+- id: money-50-30-20
+  claim: The 50/30/20 rule makes budgeting simple.
+  details:
+  - 50% of take-home pay goes to needs, like rent, food and bills.
+  - 30% goes to wants.
+  - 20% goes to saving and debt. Popularised in All Your Worth (2005). Educational only.
+  sources:
+  - warren-tyagi
+  tags:
+  - budgeting

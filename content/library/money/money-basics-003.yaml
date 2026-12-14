@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What is the real cost of your next big purchase?
+fact_ids:
+- money-opportunity-cost

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which ancient animal would you most like to see alive?
+fact_ids:
+- animals-shark-trees

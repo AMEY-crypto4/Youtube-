@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Why do you think people still concentrate their money?
+fact_ids:
+- money-diversification
