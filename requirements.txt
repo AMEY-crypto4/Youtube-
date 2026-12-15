@@ -6,4 +6,4 @@ jsonschema>=4.23
 google-api-python-client>=2.150
 google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
-pytest>=8.0
+pytest>=9.2.0
