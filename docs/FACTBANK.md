@@ -16,7 +16,11 @@ data/source_hashes.json                    page fingerprints, used to spot chang
 | `facts list [--topic T]` | list fact ids and claims |
 | `facts draft [ids] [--topic T] [--limit N]` | turn unused facts into `status: draft` posts (never approved) |
 | `facts verify [--write]` | check that each source link loads |
+| `facts import FILE [--dry-run] [--draft]` | add facts you researched with Claude (validated, marked unreviewed). See `docs/RESEARCH.md` |
 | `facts update [--propose]` | the refresh: visit every source, flag changed pages, record link status; with `--propose` ask Claude for new candidates |
+
+## Researching with Claude (free)
+See [RESEARCH.md](RESEARCH.md): paste the reusable prompt into Claude, then `facts import` the YAML it returns. No API key needed.
 
 ## The update button
 GitHub: **Actions > Update fact bank > Run workflow**. It also runs weekly. It opens a **draft pull request** with link results and any candidates in `_inbox/`. Add the repo secret `ANTHROPIC_API_KEY` to enable `--propose`; without it the run still checks links and detects changed pages.

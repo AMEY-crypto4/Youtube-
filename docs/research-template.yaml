@@ -1,0 +1,19 @@
+# Researched facts for Curio Daily. Import with:
+#   python -m autopilot facts import path/to/this.yaml --dry-run     (check only)
+#   python -m autopilot facts import path/to/this.yaml --draft       (add to bank + make drafts)
+topic: facts            # facts | psychology | ai-tools | money | motivation
+subtopic: Space         # short label, up to 24 characters
+sources:
+  - id: nasa-example            # optional; made from the name when omitted
+    name: 'NASA Science: Example page'
+    url: https://science.nasa.gov/example/   # real page you actually opened
+    type: official              # official | encyclopedia | journal | primary | book | other
+facts:
+  - claim: One surprising, checkable sentence (90 characters or fewer).
+    details:                    # 1-5 lines, 8-170 characters each
+      - First supporting point in plain words.
+      - Second supporting point.
+    sources: [nasa-example]     # ids above or already in content/facts/sources.yaml
+    tags: [space]
+    question: What would you ask next?   # optional discussion question
+    evidence_quote: Exact sentence copied from the source page.   # optional but encouraged

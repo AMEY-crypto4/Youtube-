@@ -1,0 +1,23 @@
+id: ai-tools-efficient-ai-use-004
+topic: ai-tools
+subtopic: Efficient AI use
+hook: A few examples in your prompt can steer an AI better than long rules.
+points:
+- Anthropic calls examples one of the most reliable ways to steer format, tone and structure.
+- This is known as few-shot or multishot prompting.
+- Its guidance suggests including 3 to 5 examples for best results.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+- examples
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-a-few-examples-in-your-prompt-can-steer
+question: Which example would show the AI exactly the style you want?

@@ -1,5 +1,3 @@
-# Source registry. Every fact cites these by id. `url: null` means no link recorded yet.
-# `verified_on` is set by `python -m autopilot facts verify --write` after the link loads.
 nasa-sun:
   name: 'NASA Science: Sun Facts'
   url: https://science.nasa.gov/sun/facts/
@@ -328,3 +326,7 @@ investopedia-simple:
   name: 'Investopedia: Simple Interest'
   url: https://www.investopedia.com/terms/s/simple_interest.asp
   type: other
+anthropic-prompting-best-practices:
+  name: 'Anthropic Docs: Prompting best practices'
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  type: official

@@ -1,0 +1,22 @@
+id: ai-tools-efficient-ai-use-002
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Try the colleague test before you send an AI prompt.
+points:
+- Show your prompt to a colleague who knows nothing about the task.
+- If they would be confused by it, the AI will likely be confused too.
+- Fix the unclear parts first and you save time on re-asking.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-try-the-colleague-test-before-you-send-a
+question: Would a friend understand your last prompt without any extra context?

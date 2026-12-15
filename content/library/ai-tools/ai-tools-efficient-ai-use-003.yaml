@@ -1,0 +1,22 @@
+id: ai-tools-efficient-ai-use-003
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Telling an AI why you want something gets you better answers.
+points:
+- Anthropic says giving the motivation behind an instruction helps the AI aim at your real goal.
+- Instead of a bare rule, add a short reason, such as who the answer is for.
+- More targeted answers mean fewer rewrites.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-telling-an-ai-why-you-want-something-get
+question: What reason could you add to your next AI request?

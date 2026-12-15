@@ -1,0 +1,23 @@
+id: ai-tools-efficient-ai-use-006
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Put long documents first and your question last when prompting an AI.
+points:
+- Anthropic advises placing long documents near the top, above your query and instructions.
+- It says this improves performance across all its models.
+- Pasting the material first and asking after is a simple habit that costs nothing.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+- documents
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-put-long-documents-first-and-your-questi
+question: Do you paste your question before or after the document today?
