@@ -113,3 +113,16 @@ Quota: the default 10,000 units a day allows about 6 uploads (1,600 units each).
 - Money content always carries the "Educational content only, not financial advice" line.
 - Facts, psychology, money and stoic items must cite a source.
 - Secrets only ever live in GitHub Actions secrets.
+
+## 8. Safety and reliability controls
+
+| Control | How it works |
+|---|---|
+| **Dry run by default** | Uploads happen only when `AUTOPUBLISH` is exactly `true` **and** the run is not `--dry-run` **and** no kill switch is active. |
+| **Kill switch** | Commit an empty `config/KILL_SWITCH` file, or set repo variable `PUBLISH_KILL=1`. Runs keep rendering but never upload. Remove it to resume. |
+| **No double posts** | One-per-day check, a per-item check against `data/published.jsonl`, and an in-flight marker (`data/inflight.json`) written before every upload. If an upload dies with an unknown outcome, the marker blocks all further live runs and the daily job opens an issue. Check the channel, then `python -m autopilot clear-inflight`. |
+| **Retries** | Upload resumes the same YouTube session with exponential backoff and jitter on 5xx/429/network errors; 4xx errors fail fast. Voice synthesis retries with backoff and caches results. |
+| **Secrets** | Only in GitHub secrets, exposed to the publish step alone. Errors, item notes, the publish log and logs are scrubbed of token shapes and secret values before being written. A test fails if anything credential-shaped is committed. |
+| **Input checks** | Bad YAML, bad `--date`, bad `YT_PRIVACY`, bad `PUBLISH_TZ`, over-long or `<>` titles, oversize/over-long video are rejected with a clear message. Item and log writes are atomic. |
+| **Health** | `python -m autopilot doctor` runs before every daily publish and weekly (`health.yml`, also runs `pip-audit`). |
+| **Dependencies** | `requirements.lock` pins every package; CI installs with it and runs `pip-audit`. Dependabot proposes updates weekly. Regenerate the lock with `pip freeze > requirements.lock` in a clean venv. |

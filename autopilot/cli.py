@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import shutil
 import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, content, outbox, planner, render_image
+from . import config, content, doctor, outbox, planner, render_image, safety
+
+log = logging.getLogger("autopilot")
 
 
 def _today() -> date:
@@ -18,8 +21,13 @@ def _today() -> date:
 
 def _log(entry: dict) -> None:
     config.PUBLISH_LOG.parent.mkdir(parents=True, exist_ok=True)
+    entry = {**entry, "at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds")}
+    if "error" in entry:
+        entry["error"] = safety.redact(entry["error"])[:500]
     with config.PUBLISH_LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
 
 
 def cmd_validate(args) -> int:
@@ -97,52 +105,92 @@ def cmd_brand_sheet(args) -> int:
     return 0
 
 
+def cmd_doctor(args) -> int:
+    return doctor.main()
+
+
+def cmd_clear_inflight(args) -> int:
+    marker = safety.inflight()
+    if not marker:
+        print("no unfinished upload marker")
+        return 0
+    print("clearing marker for", marker.get("id"), "- only do this after checking the channel for a duplicate")
+    safety.clear_inflight()
+    return 0
+
+
+def _fail_item(item, day: date, exc: Exception) -> None:
+    msg = safety.redact(f"{type(exc).__name__}: {exc}")
+    item.data["status"] = "failed"
+    item.data["notes"] = f"{day}: {msg}"[:500]
+    item.save()
+    _log({"date": day.isoformat(), "id": item.id, "ok": False, "error": msg})
+    log.error("FAILED %s: %s", item.id, msg)
+
+
 def cmd_run_daily(args) -> int:
     day = date.fromisoformat(args.date) if args.date else _today()
-    problems = config.check_brand() + content.validate_all()
+    tz_problem = safety.check_timezone(os.environ.get("PUBLISH_TZ"))
+    problems = ([tz_problem] if tz_problem else []) + config.check_brand() + content.validate_all()
     if problems:
         print("\n".join("PROBLEM: " + p for p in problems))
+        return 1
+    live = safety.is_live(args.dry_run)
+    reason = safety.kill_reason()
+    if reason and os.environ.get("AUTOPUBLISH", "").lower() == "true" and not args.dry_run:
+        print(f"KILL SWITCH ACTIVE ({reason}): rendering only, nothing will be published.")
+    marker = safety.inflight()
+    if live and marker:
+        print(f"STOPPED: an earlier upload of {marker.get('id')} never recorded its result, so it may already be on the channel. "
+              "Check YouTube, then run: python -m autopilot clear-inflight")
         return 1
     if planner.already_published_on(day) and not args.force:
         print(f"{day}: already published today, nothing to do.")
         return 0
-    items = content.load_all()
+    already = planner.published_ids()
+    items = [i for i in content.load_all() if i.id not in already]
     item = planner.pick_next(items, day)
     if item is None:
         print("NO APPROVED CONTENT AVAILABLE. Approve more drafts (python -m autopilot approve --all).")
         return 1
     print(f"{day}: selected {item.id} [{item.topic}]")
     shutil.rmtree(config.OUT_DIR / f"{day.isoformat()}-{item.id}", ignore_errors=True)
+    video_id = ""
     try:
         out = outbox.build(item, day, backend=args.backend)
         print("rendered to", out)
         from .publishers import youtube
 
-        live = os.environ.get("AUTOPUBLISH", "").lower() == "true" and not args.dry_run
-        video_id = ""
-        if live and "short" in item.formats:
-            if not youtube.credentials_present():
-                raise RuntimeError("AUTOPUBLISH is on but YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not all set")
-            text = json.loads((out / "captions.json").read_text(encoding="utf-8"))
-            tags = [*config.topic_cfg(item.topic)["hashtags"], *item.tags]
-            video_id = youtube.upload(out / "short.mp4", text["youtube_title"], text["youtube_description"], tags)
-            print("uploaded to YouTube:", video_id)
-        elif not live:
+        if not live:
             print("DRY RUN: rendered but not published (set repo variable AUTOPUBLISH=true to go live).")
             return 0
+        if "short" in item.formats:
+            if not youtube.credentials_present():
+                raise RuntimeError("AUTOPUBLISH is on but YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not all set")
+            youtube.privacy()  # fail before uploading on a bad YT_PRIVACY
+            text = json.loads((out / "captions.json").read_text(encoding="utf-8"))
+            tags = [*config.topic_cfg(item.topic)["hashtags"], *item.tags]
+            safety.mark_inflight(item.id, day.isoformat())
+            try:
+                video_id = youtube.upload(out / "short.mp4", text["youtube_title"], text["youtube_description"], tags)
+            except youtube.UploadError as exc:
+                if not exc.ambiguous:
+                    safety.clear_inflight()  # definitely nothing was created: safe to retry later
+                else:
+                    log.error("upload outcome unknown; leaving in-flight marker so nothing is posted twice")
+                raise
+            print("uploaded to YouTube:", video_id)
     except Exception as exc:
-        item.data["status"] = "failed"
-        item.data["notes"] = f"{day}: {type(exc).__name__}: {exc}"[:500]
-        item.save()
-        _log({"date": day.isoformat(), "id": item.id, "ok": False, "error": str(exc)[:500]})
-        print("FAILED:", exc)
+        _fail_item(item, day, exc)
         return 1
+    # Record the result first, then drop the marker: a crash in between is caught by the marker.
     item.data["status"] = "published"
     item.data["published_on"] = day.isoformat()
     if video_id:
         item.data["youtube_video_id"] = video_id
     item.save()
     _log({"date": day.isoformat(), "id": item.id, "ok": True, "youtube_video_id": video_id})
+    safety.clear_inflight()
     return 0
 
 
@@ -166,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--formats", nargs="+", choices=["short", "post", "carousel", "text"])
     s.add_argument("--backend", default="edge", choices=["edge", "silent"])
     s.set_defaults(fn=cmd_render)
+    sub.add_parser("doctor", help="health check: tools, config, kill switch, credentials, runway").set_defaults(fn=cmd_doctor)
+    sub.add_parser("clear-inflight", help="clear the unfinished-upload marker after checking the channel").set_defaults(fn=cmd_clear_inflight)
     sub.add_parser("brand-sheet", help="render brand/preview.png").set_defaults(fn=cmd_brand_sheet)
     s = sub.add_parser("run-daily", help="pick today's item, render it, publish it")
     s.add_argument("--date")
@@ -174,7 +224,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--backend", default="edge", choices=["edge", "silent"])
     s.set_defaults(fn=cmd_run_daily)
     args = ap.parse_args(argv)
-    return args.fn(args)
+    safety.setup_logging()
+    try:
+        return args.fn(args)
+    except ValueError as exc:  # e.g. a malformed --date or YT_PRIVACY: a clean message, not a traceback
+        print("ERROR:", safety.redact(exc))
+        return 1
 
 
 if __name__ == "__main__":
