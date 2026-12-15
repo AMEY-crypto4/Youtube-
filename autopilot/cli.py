@@ -10,7 +10,7 @@ import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, content, doctor, outbox, planner, render_image, safety
+from . import config, content, doctor, factbank, outbox, planner, render_image, safety
 
 log = logging.getLogger("autopilot")
 
@@ -31,12 +31,97 @@ def _log(entry: dict) -> None:
 
 
 def cmd_validate(args) -> int:
-    problems = config.check_brand() + content.validate_all()
+    problems = config.check_brand() + content.validate_all() + factbank.validate()
     for p in problems:
         print("PROBLEM:", p)
     items = content.load_all()
-    print(f"{len(items)} items checked, {len(problems)} problem(s).")
+    print(f"{len(items)} items and {len(factbank.load_facts())} facts checked, {len(problems)} problem(s).")
     return 1 if problems else 0
+
+
+def cmd_facts(args) -> int:
+    import yaml
+
+    facts, sources = factbank.load_facts(), factbank.load_sources()
+    if args.action == "stats":
+        st = factbank.stats(facts, sources)
+        for topic, subs in st["by"].items():
+            print(f"{topic:<12}{sum(subs.values()):>4} facts  " + ", ".join(f"{k} {v}" for k, v in subs.items()))
+        print(f"\n{len(facts)} facts | {st['sources']} sources | {st['with_url']} with a link | {st['verified']} link-checked")
+        used = factbank.used_fact_ids()
+        print(f"{len([f for f in facts if f.id not in used])} facts not yet turned into drafts")
+        for w in factbank.coverage_warnings(facts, sources) if args.warnings else []:
+            print("WARN:", w)
+        return 0
+    if args.action == "list":
+        for f in facts:
+            if args.topic and f.topic != args.topic:
+                continue
+            print(f"{f.id:<34}[{f.topic}/{f.subtopic}] {f.claim[:70]}")
+        return 0
+    if args.action == "verify":
+        results = factbank.verify_urls(sources, only_unverified=not args.all)
+        bad = {k: v for k, v in results.items() if v != "ok"}
+        for sid, r in results.items():
+            print(f"{r:<12} {sid}  {sources[sid]['url']}")
+        if args.write:
+            today = _today().isoformat()
+            for sid, r in results.items():
+                if r == "ok":
+                    sources[sid]["verified_on"] = today
+                    sources[sid].pop("link_status", None)
+                elif not r.startswith("error"):
+                    sources[sid]["link_status"] = r
+            factbank.SOURCES_FILE.write_text(yaml.safe_dump(sources, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
+        print(f"\n{len(results) - len(bad)} ok, {len(bad)} not ok")
+        return 1 if bad else 0
+    if args.action == "update":
+        import yaml as _y
+
+        report = factbank.refresh(sources)
+        print(f"visited {len(report['texts'])} sources | changed {len(report['changed'])} | first seen {len(report['new'])} | unreachable {len(report['failed'])}")
+        for sid, why in report["failed"].items():
+            print(f"  UNREACHABLE {sid}: {why}")
+        for sid in report["changed"]:
+            print(f"  CHANGED {sid}")
+        factbank.save_hashes(report["hashes"])
+        for sid in report["texts"]:
+            sources[sid]["verified_on"] = _today().isoformat()
+            sources[sid].pop("link_status", None)
+        for sid in report["failed"]:
+            sources[sid]["link_status"] = "unreachable on " + _today().isoformat()
+        factbank.SOURCES_FILE.write_text(_y.safe_dump(sources, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
+        cands = []
+        if args.propose:
+            known = [f.claim for f in facts]
+            targets = report["changed"] + report["new"] if not args.all else list(report["texts"])
+            for sid in targets[: args.max_sources]:
+                cands += factbank.propose(sid, sources[sid], report["texts"][sid], known)
+        path = factbank.write_inbox(cands, _today().isoformat())
+        print(f"{len(cands)} candidate fact(s) for review" + (f" in {path.relative_to(config.ROOT)}" if path else ""))
+        return 0
+    if args.action == "draft":
+        used = factbank.used_fact_ids()
+        by_id = {f.id: f for f in facts}
+        pool = [by_id[i] for i in args.ids] if args.ids else [f for f in facts if f.id not in used and (not args.topic or f.topic == args.topic)][: args.limit]
+        existing = {i.id for i in content.load_all()}
+        made = []
+        for f in pool:
+            n = 1
+            while factbank.make_draft(f, sources, n)["id"] in existing:
+                n += 1
+            item = factbank.make_draft(f, sources, n)
+            if len(item["hook"]) > factbank.MAX_HOOK:
+                print(f"skip {f.id}: hook is over {factbank.MAX_HOOK} characters; add a short 'hook' to the fact")
+                continue
+            folder = config.LIBRARY / item["topic"]
+            folder.mkdir(parents=True, exist_ok=True)
+            content.Item(data=item, path=folder / f"{item['id']}.yaml").save()
+            existing.add(item["id"])
+            made.append(item["id"])
+        print("created drafts:", ", ".join(made) or "(none)")
+        return 0
+    return 1
 
 
 def cmd_status(args) -> int:
@@ -201,6 +286,17 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("status", help="show the content buffer and runway")
     s.add_argument("--fail-below", action="store_true", help="exit 2 when runway is under the minimum")
     s.set_defaults(fn=cmd_status)
+    s = sub.add_parser("facts", help="the fact bank: stats, list, verify links, turn facts into drafts")
+    s.add_argument("action", choices=["stats", "list", "verify", "update", "draft"])
+    s.add_argument("ids", nargs="*", help="fact ids (draft only)")
+    s.add_argument("--topic")
+    s.add_argument("--limit", type=int, default=5, help="draft: how many unused facts")
+    s.add_argument("--warnings", action="store_true", help="stats: show soft source-coverage warnings")
+    s.add_argument("--all", action="store_true", help="verify: re-check links already verified")
+    s.add_argument("--write", action="store_true", help="verify: record results in sources.yaml")
+    s.add_argument("--propose", action="store_true", help="update: ask Claude (needs ANTHROPIC_API_KEY) for new candidate facts from changed pages")
+    s.add_argument("--max-sources", type=int, default=15, help="update --propose: cap on pages sent to the model")
+    s.set_defaults(fn=cmd_facts)
     s = sub.add_parser("plan", help="preview what will publish on the next N days")
     s.add_argument("--days", type=int, default=14)
     s.set_defaults(fn=cmd_plan)

@@ -1,0 +1,66 @@
+topic: facts
+subtopic: History
+facts:
+- id: history-oxford-aztec
+  claim: Oxford University is older than the Aztec Empire.
+  details:
+  - Teaching at Oxford is recorded as far back as 1096.
+  - The Aztec city of Tenochtitlan was founded in 1325.
+  - So Oxford was already teaching students for over two centuries before it.
+  sources:
+  - oxford-history
+  - brit-tenochtitlan
+  tags:
+  - oxford
+- id: history-rosetta
+  claim: The Rosetta Stone unlocked Egyptian hieroglyphs.
+  details:
+  - French soldiers found the stone in Egypt in 1799.
+  - It carries the same decree in hieroglyphs, Demotic and Greek.
+  - Jean-Francois Champollion used it to decipher hieroglyphs in 1822.
+  sources:
+  - brit-rosetta
+  - brit-champollion
+  tags:
+  - egypt
+- id: history-cleopatra
+  claim: Cleopatra lived closer to the Moon landing than to the Great Pyramid.
+  details:
+  - The Great Pyramid of Giza was built around 2560 BCE.
+  - Cleopatra VII lived from 69 to 30 BCE, about 2,500 years later.
+  - The Moon landing in 1969 was only about 2,000 years after she died.
+  sources:
+  - brit-cleopatra
+  - brit-giza
+  tags:
+  - egypt
+- id: history-apollo-11
+  claim: Apollo 11 landed on the Moon on 20 July 1969.
+  details:
+  - Neil Armstrong was the first person to step onto the Moon.
+  - Buzz Aldrin joined him; they spent about two and a half hours outside.
+  - Michael Collins stayed in orbit in the command module.
+  sources:
+  - brit-apollo11
+  tags:
+  - apollo
+- id: history-printing-press
+  claim: Gutenberg's printing press arrived in Europe around 1450.
+  details:
+  - Johannes Gutenberg developed movable-type printing in Mainz, Germany.
+  - His best-known work is the Gutenberg Bible, printed in the 1450s.
+  - Printing made books far cheaper and spread ideas faster.
+  sources:
+  - brit-gutenberg
+  tags:
+  - printing
+- id: history-berlin-wall
+  claim: The Berlin Wall fell on 9 November 1989.
+  details:
+  - It had divided East and West Berlin since 1961.
+  - Border crossings opened on the night of 9 November 1989.
+  - Germany reunified the following year.
+  sources:
+  - brit-berlin-wall
+  tags:
+  - berlin

@@ -1,0 +1,23 @@
+id: motivation-stoic-010
+topic: motivation
+subtopic: Stoicism
+hook: 'Marcus Aurelius: stop arguing what a good person is. Be one.'
+points:
+- Meditations 10.16 is blunt about wasting time debating virtue.
+- Action beats theory.
+- Pick one good thing you can do today and do it.
+sources:
+- Marcus Aurelius, Meditations 10.16
+- 'Stanford Encyclopedia of Philosophy: Marcus Aurelius'
+tags:
+- marcus
+- action
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What good thing will you do today?
+fact_ids:
+- stoic-be-good

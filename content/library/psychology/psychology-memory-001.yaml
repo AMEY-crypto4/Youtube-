@@ -1,0 +1,22 @@
+id: psychology-memory-001
+topic: psychology
+subtopic: Memory
+hook: We forget fast, unless we review.
+points:
+- Hermann Ebbinghaus studied his own memory in the 1880s.
+- He found that newly learned material fades quickly at first, then more slowly.
+- Reviewing it at spaced intervals helps it stick.
+sources:
+- Ebbinghaus, Über das Gedächtnis (1885)
+tags:
+- memory
+- learning
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is one thing you want to remember for good?
+fact_ids:
+- memory-forgetting-curve

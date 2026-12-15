@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: When did you last worry that everyone noticed something small?
+fact_ids:
+- bias-spotlight

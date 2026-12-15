@@ -1,0 +1,113 @@
+topic: motivation
+subtopic: Stoicism
+facts:
+- id: stoic-two-groups
+  claim: Some things are up to you, and some are not.
+  details:
+  - Epictetus opens his Enchiridion by splitting life into two groups.
+  - 'Up to us: our opinions, choices and actions.'
+  - 'Not up to us: reputation, other people and most outcomes.'
+  sources:
+  - mit-enchiridion
+  - sep-epictetus
+  tags:
+  - epictetus
+- id: stoic-judgments
+  claim: 'Epictetus: it is our judgments that disturb us.'
+  details:
+  - Enchiridion 5 says people are troubled not by events but by their opinions about them.
+  - The event stays the same; your view of it is what you can change.
+  - 'Pause and ask: what story am I telling myself?'
+  sources:
+  - mit-enchiridion
+  - iep-epictetus
+  tags:
+  - epictetus
+- id: stoic-wish-as-it-is
+  claim: 'Epictetus: wish for things to happen as they do.'
+  details:
+  - Enchiridion 8 advises not to demand events go as you wish.
+  - Wish instead that they happen as they actually do.
+  - Then, he says, you will go on well.
+  sources:
+  - mit-enchiridion
+  - iep-epictetus
+  tags:
+  - epictetus
+- id: stoic-actor
+  claim: 'Epictetus: you are an actor in a play someone else wrote.'
+  details:
+  - Enchiridion 17 says the playwright chooses your role, short or long, rich or poor.
+  - Your job is to play the given part well.
+  - Excellence is in the performance, not the casting.
+  sources:
+  - mit-enchiridion
+  - iep-epictetus
+  tags:
+  - epictetus
+- id: stoic-obstacle
+  claim: 'Marcus Aurelius: the obstacle becomes the way.'
+  details:
+  - Meditations 5.20 says what stands in the way of action can advance it.
+  - A problem can be the very material you work with.
+  - 'Ask: what can this obstacle teach or build in me?'
+  sources:
+  - mit-meditations
+  - sep-marcus
+  tags:
+  - marcus
+- id: stoic-be-good
+  claim: 'Marcus Aurelius: stop arguing what a good person is. Be one.'
+  details:
+  - Meditations 10.16 is blunt about wasting time debating virtue.
+  - Action beats theory.
+  - Pick one good thing you can do today and do it.
+  sources:
+  - mit-meditations
+  - sep-marcus
+  tags:
+  - marcus
+- id: stoic-imagination
+  claim: 'Seneca: we suffer more in imagination than in reality.'
+  details:
+  - Seneca writes this in Letter 13 to his friend Lucilius.
+  - Fear of what might happen often outweighs what actually does.
+  - 'Ask: is this worry real, or am I imagining it?'
+  sources:
+  - seneca-letters
+  - sep-seneca
+  tags:
+  - seneca
+- id: stoic-fate
+  claim: 'Seneca: fate leads the willing and drags the unwilling.'
+  details:
+  - Seneca quotes this line from the Stoic Cleanthes in Letter 107.
+  - You can't choose every circumstance.
+  - You can choose to meet it with acceptance instead of resistance.
+  sources:
+  - seneca-letters
+  - sep-seneca
+  tags:
+  - seneca
+- id: stoic-time
+  claim: 'Seneca: life is long enough if you use it well.'
+  details:
+  - In On the Shortness of Life, Seneca argues we are not given a short life.
+  - We make it short by wasting much of it.
+  - Guard your time as carefully as you guard your money.
+  sources:
+  - seneca-shortness
+  - sep-seneca
+  tags:
+  - seneca
+- id: stoic-zeno
+  claim: Stoicism began in Athens around 300 BCE.
+  details:
+  - Zeno of Citium founded the school.
+  - It is named after the Stoa Poikile, the painted porch where he taught.
+  - Later Stoics included Seneca, Epictetus and Marcus Aurelius.
+  sources:
+  - sep-stoicism
+  - brit-stoicism
+  tags:
+  - zeno

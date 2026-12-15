@@ -1,0 +1,23 @@
+id: facts-space-004
+topic: facts
+subtopic: Space
+hook: Jupiter has a storm wider than Earth.
+points:
+- The Great Red Spot is a giant storm on Jupiter.
+- It is wider than our whole planet.
+- Astronomers have watched it for well over a century, and it has been shrinking.
+sources:
+- 'NASA Science: Jupiter'
+- 'Britannica: Great Red Spot'
+tags:
+- space
+- jupiter
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which planet would you most like to see up close?
+fact_ids:
+- space-jupiter-spot

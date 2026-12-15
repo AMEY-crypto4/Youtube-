@@ -1,0 +1,23 @@
+id: facts-animals-006
+topic: facts
+subtopic: Animals
+hook: Hummingbirds can hover and even fly backwards.
+points:
+- Their wings beat dozens of times every second.
+- That lets them hold still in the air to drink nectar.
+- They can also fly backwards, which almost no other bird can do.
+sources:
+- 'Britannica: Hummingbird'
+- 'Cornell Lab of Ornithology: All About Birds'
+tags:
+- birds
+- hummingbird
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Have you ever watched a hummingbird feed?
+fact_ids:
+- animals-hummingbird

@@ -1,0 +1,23 @@
+id: facts-history-002
+topic: facts
+subtopic: History
+hook: Cleopatra lived closer to the Moon landing than to the Great Pyramid.
+points:
+- The Great Pyramid of Giza was built around 2560 BCE.
+- Cleopatra VII lived from 69 to 30 BCE, about 2,500 years later.
+- The Moon landing in 1969 was only about 2,000 years after she died.
+sources:
+- 'Britannica: Cleopatra VII'
+- 'Britannica: Pyramid of Khufu'
+tags:
+- egypt
+- cleopatra
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which fact about ancient history surprised you most?
+fact_ids:
+- history-cleopatra

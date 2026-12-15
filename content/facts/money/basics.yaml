@@ -1,0 +1,23 @@
+topic: money
+subtopic: Basics
+facts:
+- id: money-inflation
+  claim: Inflation quietly shrinks what your money can buy.
+  details:
+  - Inflation is the rise in the general level of prices over time.
+  - At 3% a year, something costing 100 today costs about 134 in ten years.
+  - Idle money slowly loses purchasing power. Educational only, not advice.
+  sources:
+  - bls-cpi
+  tags:
+  - inflation
+- id: money-opportunity-cost
+  claim: 'Opportunity cost: every choice has a hidden price.'
+  details:
+  - Opportunity cost is the value of the next-best option you give up.
+  - Spending an hour on one thing means you cannot spend it on another.
+  - Thinking in trade-offs helps with money and time. Educational only.
+  sources:
+  - econlib-oc
+  tags:
+  - economics

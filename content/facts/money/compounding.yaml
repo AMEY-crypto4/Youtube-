@@ -1,0 +1,24 @@
+topic: money
+subtopic: Compounding
+facts:
+- id: money-rule-of-72
+  claim: The Rule of 72 estimates when your money doubles.
+  details:
+  - Divide 72 by the annual return percentage.
+  - At 6% a year, your money roughly doubles in 12 years.
+  - It is a rough guide, not an exact calculation. Educational only, not advice.
+  sources:
+  - investopedia-72
+  tags:
+  - compounding
+- id: money-simple-vs-compound
+  claim: Compound interest beats simple interest.
+  details:
+  - Simple interest pays only on your original amount.
+  - 1,000 at 5% simple for 10 years grows to 1,500.
+  - With 5% compounded yearly it grows to about 1,629. Educational only, not advice.
+  sources:
+  - investopedia-compound
+  - investopedia-simple
+  tags:
+  - interest

@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What is the strangest animal fact you know?
+fact_ids:
+- animals-octopus

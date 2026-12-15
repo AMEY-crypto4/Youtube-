@@ -18,3 +18,5 @@ formats:
 - text
 status: draft
 question: Which body fact would you like us to cover next?
+fact_ids:
+- body-bones

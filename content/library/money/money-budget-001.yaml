@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which of the three buckets is hardest for you to stick to?
+fact_ids:
+- money-50-30-20

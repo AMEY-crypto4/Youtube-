@@ -1,0 +1,85 @@
+topic: psychology
+subtopic: Biases
+facts:
+- id: bias-spotlight
+  claim: 'The spotlight effect: people notice you far less than you think.'
+  details:
+  - Gilovich and colleagues (2000) had students wear an embarrassing T-shirt.
+  - The students guessed about half of the room would notice.
+  - Far fewer actually did.
+  sources:
+  - gilovich-2000
+  tags:
+  - spotlight
+- id: bias-dunning-kruger
+  claim: Beginners often overestimate how good they are.
+  details:
+  - Kruger and Dunning (1999) tested people on logic, grammar and humour.
+  - Those who scored lowest rated their own ability far above their results.
+  - Skill is needed to see how much skill you lack.
+  sources:
+  - kruger-dunning-1999
+  tags:
+  - bias
+- id: bias-confirmation
+  claim: 'Confirmation bias: we look for proof we are right.'
+  details:
+  - Peter Wason showed in 1960 that people tend to test ideas by seeking only supporting examples.
+  - We notice evidence that agrees with us and skim past evidence that does not.
+  - 'Ask yourself: what would change my mind?'
+  sources:
+  - wason-1960
+  tags:
+  - bias
+- id: bias-sunk-cost
+  claim: The sunk cost fallacy keeps us stuck.
+  details:
+  - Arkes and Blumer (1985) found people keep investing because of what they already spent.
+  - Money, time or effort already spent cannot be recovered either way.
+  - 'Better question: knowing what I know now, would I start this today?'
+  sources:
+  - arkes-blumer-1985
+  tags:
+  - bias
+- id: bias-anchoring
+  claim: 'Anchoring: the first number you hear shapes your guess.'
+  details:
+  - Tversky and Kahneman spun a wheel rigged to land on 10 or 65.
+  - People then estimated the share of African countries in the UN.
+  - Those who saw 10 guessed about 25; those who saw 65 guessed about 45.
+  sources:
+  - tversky-kahneman-1974
+  - kahneman-book
+  tags:
+  - anchoring
+- id: bias-loss-aversion
+  claim: 'Loss aversion: losing hurts more than winning feels good.'
+  details:
+  - Kahneman and Tversky's prospect theory describes this asymmetry.
+  - In their studies a loss felt roughly twice as strong as an equal gain.
+  - It helps explain why we hold on to things we should let go.
+  sources:
+  - kahneman-tversky-1979
+  - kahneman-book
+  tags:
+  - bias
+- id: bias-bystander
+  claim: 'The bystander effect: more people can mean less help.'
+  details:
+  - Darley and Latane (1968) staged an emergency in a lab.
+  - People who thought others were present were less likely to help.
+  - Responsibility gets diluted. If you see someone in need, act or ask someone directly.
+  sources:
+  - darley-latane-1968
+  tags:
+  - bias
+- id: bias-mere-exposure
+  claim: 'The mere exposure effect: familiarity breeds liking.'
+  details:
+  - Robert Zajonc (1968) showed repeated exposure to something neutral can raise liking for it.
+  - It helps explain why songs and brands grow on us.
+  - The effect appears across many kinds of stimuli.
+  sources:
+  - zajonc-1968
+  tags:
+  - liking

@@ -1,0 +1,23 @@
+id: facts-history-003
+topic: facts
+subtopic: History
+hook: The Rosetta Stone unlocked Egyptian hieroglyphs.
+points:
+- French soldiers found the stone in Egypt in 1799.
+- It carries the same decree in hieroglyphs, Demotic and Greek.
+- Jean-François Champollion used it to decipher hieroglyphs in 1822.
+sources:
+- 'British Museum: The Rosetta Stone'
+- 'Britannica: Rosetta Stone'
+tags:
+- egypt
+- language
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which ancient language would you most like to read?
+fact_ids:
+- history-rosetta

@@ -20,3 +20,5 @@ formats:
 - text
 status: draft
 question: What fear turned out smaller than you imagined?
+fact_ids:
+- stoic-imagination
