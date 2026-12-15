@@ -310,3 +310,103 @@ def write_inbox(candidates: list[dict], day: str) -> Path | None:
     path = INBOX / f"{day}.yaml"
     path.write_text(_yaml.safe_dump({"candidates": candidates}, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
     return path
+
+
+# ---------------------------------------------------------------- importing researched facts
+def slug(text: str, max_len: int = 40) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:max_len].strip("-")
+
+
+def import_research(doc: dict, facts: list[Fact] | None = None, sources: dict[str, dict] | None = None,
+                    day: str = "") -> tuple[dict[str, list[dict]], dict[str, dict], list[str]]:
+    """Turn a researched-facts document (see docs/RESEARCH.md) into bank entries.
+
+    Returns (new_facts_by_file, new_sources, problems). Nothing is written here. Imported facts are
+    marked `review: unreviewed`; they only become posts through `facts draft`, and drafts still need
+    the owner's approval. Existing sources are reused; a clash on id with a different link is an error.
+    """
+    facts = facts if facts is not None else load_facts()
+    sources = dict(sources if sources is not None else load_sources())
+    topics = config.brand()["topics"]
+    problems: list[str] = []
+    topic = doc.get("topic")
+    subtopic = str(doc.get("subtopic") or "").strip()
+    if topic not in topics:
+        problems.append(f"topic '{topic}' is not one of {sorted(topics)}")
+    if not subtopic:
+        problems.append("missing 'subtopic'")
+    new_sources: dict[str, dict] = {}
+    for s in doc.get("sources") or []:
+        name = str(s.get("name") or "").strip()
+        url = s.get("url")
+        sid = s.get("id") or slug(name)
+        if not name or not sid:
+            problems.append(f"source needs a name: {s}")
+            continue
+        if not url:
+            problems.append(f"source '{sid}': a link (url) is required for researched facts")
+        entry = {"name": name, "url": url, "type": s.get("type", "other")}
+        if sid in sources:
+            if sources[sid].get("url") != url:
+                problems.append(f"source id '{sid}' already exists with a different link; pick another id")
+            continue
+        sources[sid] = entry
+        new_sources[sid] = entry
+    known_claims = {_norm(f.claim) for f in facts}
+    known_ids = {f.id for f in facts}
+    out: list[dict] = []
+    for i, raw in enumerate(doc.get("facts") or [], 1):
+        claim = str(raw.get("claim") or "").strip()
+        label = f"fact #{i} ({claim[:30]})"
+        if not claim:
+            problems.append(f"fact #{i}: missing claim")
+            continue
+        if _norm(claim) in known_claims:
+            problems.append(f"{label}: already in the bank (duplicate claim)")
+            continue
+        known_claims.add(_norm(claim))
+        fid = raw.get("id") or f"{topic}-{slug(claim)}"
+        if fid in known_ids:
+            problems.append(f"{label}: id '{fid}' already exists")
+            continue
+        known_ids.add(fid)
+        if not raw.get("sources"):
+            problems.append(f"{label}: needs at least one source id")
+        entry = {"id": fid, "claim": claim, "details": [str(d).strip() for d in raw.get("details") or []],
+                 "sources": list(raw.get("sources") or []), "tags": list(raw.get("tags") or []),
+                 "review": "unreviewed", "origin": "claude-research"}
+        if day:
+            entry["imported_on"] = day
+        for key in ("hook", "question", "evidence_quote"):
+            if raw.get(key):
+                entry[key] = str(raw[key]).strip()
+        if entry.get("hook") and len(entry["hook"]) > MAX_HOOK:
+            problems.append(f"{label}: hook is over {MAX_HOOK} characters")
+        if len(claim) > MAX_HOOK and not entry.get("hook"):
+            problems.append(f"{label}: claim is over {MAX_HOOK} characters; shorten it or add a 'hook'")
+        out.append(entry)
+    if not out and not problems:
+        problems.append("no facts found in the file")
+    if not problems:
+        trial = [Fact(data=e, topic=topic, subtopic=subtopic,
+                      path=FACTS_DIR / str(topic) / f"{slug(subtopic)}.yaml") for e in out]
+        problems += validate(trial, sources)
+    return {f"{topic}/{slug(subtopic)}.yaml": out}, new_sources, problems
+
+
+def write_import(doc: dict, by_file: dict[str, list[dict]], new_sources: dict[str, dict]) -> list[Path]:
+    """Append imported facts to their subtopic files and register new sources."""
+    written = []
+    for rel, entries in by_file.items():
+        path = FACTS_DIR / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        existing = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+        existing = existing or {"topic": doc["topic"], "subtopic": doc["subtopic"], "facts": []}
+        existing.setdefault("facts", []).extend(entries)
+        path.write_text(yaml.safe_dump(existing, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
+        written.append(path)
+    if new_sources:
+        allsrc = load_sources() | new_sources
+        SOURCES_FILE.write_text(yaml.safe_dump(allsrc, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
+    return written

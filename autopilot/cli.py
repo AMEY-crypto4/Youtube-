@@ -41,6 +41,43 @@ def cmd_validate(args) -> int:
     return 1 if problems else 0
 
 
+def _facts_import(args) -> int:
+    import yaml
+
+    if not args.ids:
+        print("usage: facts import <research.yaml | -> [--dry-run] [--draft]")
+        return 2
+    src = args.ids[0]
+    text = sys.stdin.read() if src == "-" else Path(src).read_text(encoding="utf-8")
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        print(f"not valid YAML: {exc}")
+        return 1
+    if not isinstance(doc, dict):
+        print("research file must be a YAML mapping with topic, subtopic, sources, facts")
+        return 1
+    by_file, new_sources, problems = factbank.import_research(doc, day=_today().isoformat())
+    if problems:
+        print(f"{len(problems)} problem(s); nothing imported:")
+        for p in problems:
+            print("  -", p)
+        return 1
+    entries = [e for v in by_file.values() for e in v]
+    print(f"{len(entries)} fact(s) and {len(new_sources)} new source(s) look valid.")
+    if args.dry_run:
+        print("dry run: nothing written.")
+        return 0
+    for path in factbank.write_import(doc, by_file, new_sources):
+        print("wrote", path.relative_to(config.ROOT))
+    print("Imported facts are marked unreviewed. Check the links (`facts verify --write`), then `facts draft`.")
+    if args.draft:
+        args.ids = [e["id"] for e in entries]
+        args.action = "draft"
+        return cmd_facts(args)
+    return 0
+
+
 def cmd_facts(args) -> int:
     import yaml
 
@@ -102,6 +139,8 @@ def cmd_facts(args) -> int:
         path = factbank.write_inbox(cands, _today().isoformat())
         print(f"{len(cands)} candidate fact(s) for review" + (f" in {path.relative_to(config.ROOT)}" if path else ""))
         return 0
+    if args.action == "import":
+        return _facts_import(args)
     if args.action == "draft":
         used = factbank.used_fact_ids()
         by_id = {f.id: f for f in facts}
@@ -343,9 +382,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--fail-below", action="store_true", help="exit 2 when runway is under the minimum")
     s.set_defaults(fn=cmd_status)
     s = sub.add_parser("facts", help="the fact bank: stats, list, verify links, turn facts into drafts")
-    s.add_argument("action", choices=["stats", "list", "verify", "update", "draft"])
+    s.add_argument("action", choices=["stats", "list", "verify", "update", "draft", "import"])
     s.add_argument("ids", nargs="*", help="fact ids (draft only)")
     s.add_argument("--topic")
+    s.add_argument("--dry-run", action="store_true", help="import: validate only, write nothing")
+    s.add_argument("--draft", action="store_true", help="import: also turn the imported facts into drafts")
     s.add_argument("--limit", type=int, default=5, help="draft: how many unused facts")
     s.add_argument("--warnings", action="store_true", help="stats: show soft source-coverage warnings")
     s.add_argument("--all", action="store_true", help="verify: re-check links already verified")
