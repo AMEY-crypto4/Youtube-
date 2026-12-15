@@ -1,0 +1,23 @@
+id: ai-tools-efficient-ai-use-007
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Ask an AI to quote the document first to keep answers grounded.
+points:
+- For long documents, Anthropic suggests asking the AI to quote the relevant parts first.
+- This helps it focus on the relevant content and ignore the rest.
+- Quotes also give you something you can check against the original.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+- accuracy
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-ask-an-ai-to-quote-the-document-first-to
+question: How do you check that an AI answer really came from your document?

@@ -1,0 +1,23 @@
+id: ai-tools-efficient-ai-use-005
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Label the parts of a long prompt so the AI does not mix them up.
+points:
+- Anthropic suggests wrapping instructions, context, examples and inputs in their own tags.
+- Tags like instructions, context and input keep each type of content separate.
+- This reduces misinterpretation when a prompt mixes many things.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+- structure
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-label-the-parts-of-a-long-prompt-so-the
+question: Which parts of your prompts could use clear labels?

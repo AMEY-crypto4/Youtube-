@@ -1,0 +1,120 @@
+topic: ai-tools
+subtopic: Efficient AI use
+facts:
+- id: ai-tools-treat-an-ai-like-a-brilliant-new-coworke
+  claim: Treat an AI like a brilliant new coworker who knows nothing about your job.
+  details:
+  - Anthropic describes its AI as brilliant but new, lacking context on your norms and workflows.
+  - The more precisely you explain what you want, the better the result.
+  - Spell out your goal, your audience and what a good answer looks like.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: What would a brand new coworker need to know to do your task?
+  evidence_quote: Think of Claude as a brilliant but new employee who lacks context on your norms and workflows.
+- id: ai-tools-try-the-colleague-test-before-you-send-a
+  claim: Try the colleague test before you send an AI prompt.
+  details:
+  - Show your prompt to a colleague who knows nothing about the task.
+  - If they would be confused by it, the AI will likely be confused too.
+  - Fix the unclear parts first and you save time on re-asking.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: Would a friend understand your last prompt without any extra context?
+  evidence_quote: Show your prompt to a colleague with minimal context on the task and ask them to follow it.
+- id: ai-tools-telling-an-ai-why-you-want-something-get
+  claim: Telling an AI why you want something gets you better answers.
+  details:
+  - Anthropic says giving the motivation behind an instruction helps the AI aim at your real goal.
+  - Instead of a bare rule, add a short reason, such as who the answer is for.
+  - More targeted answers mean fewer rewrites.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: What reason could you add to your next AI request?
+  evidence_quote: Providing context or motivation behind your instructions, such as explaining to Claude why such behavior is important, can give
+    Claude more information about your goals and help it deliver more targeted responses.
+- id: ai-tools-a-few-examples-in-your-prompt-can-steer
+  claim: A few examples in your prompt can steer an AI better than long rules.
+  details:
+  - Anthropic calls examples one of the most reliable ways to steer format, tone and structure.
+  - This is known as few-shot or multishot prompting.
+  - Its guidance suggests including 3 to 5 examples for best results.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  - examples
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: Which example would show the AI exactly the style you want?
+  evidence_quote: Examples are one of the most reliable ways to steer Claude's output format, tone, and structure.
+- id: ai-tools-label-the-parts-of-a-long-prompt-so-the
+  claim: Label the parts of a long prompt so the AI does not mix them up.
+  details:
+  - Anthropic suggests wrapping instructions, context, examples and inputs in their own tags.
+  - Tags like instructions, context and input keep each type of content separate.
+  - This reduces misinterpretation when a prompt mixes many things.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  - structure
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: Which parts of your prompts could use clear labels?
+  evidence_quote: Wrapping each type of content in its own tag (for example, <instructions>, <context>, <input>) reduces misinterpretation.
+- id: ai-tools-put-long-documents-first-and-your-questi
+  claim: Put long documents first and your question last when prompting an AI.
+  details:
+  - Anthropic advises placing long documents near the top, above your query and instructions.
+  - It says this improves performance across all its models.
+  - Pasting the material first and asking after is a simple habit that costs nothing.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  - documents
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: Do you paste your question before or after the document today?
+  evidence_quote: Place your long documents and inputs near the top of your prompt, above your query, instructions, and examples.
+- id: ai-tools-ask-an-ai-to-quote-the-document-first-to
+  claim: Ask an AI to quote the document first to keep answers grounded.
+  details:
+  - For long documents, Anthropic suggests asking the AI to quote the relevant parts first.
+  - This helps it focus on the relevant content and ignore the rest.
+  - Quotes also give you something you can check against the original.
+  sources:
+  - anthropic-prompting-best-practices
+  tags:
+  - prompting
+  - ai
+  - accuracy
+  review: unreviewed
+  origin: claude-research
+  imported_on: '2026-12-15'
+  question: How do you check that an AI answer really came from your document?
+  evidence_quote: For long document tasks, ask Claude to quote relevant parts of the documents first before carrying out its task.

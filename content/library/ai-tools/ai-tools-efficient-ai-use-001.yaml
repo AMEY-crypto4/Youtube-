@@ -1,0 +1,22 @@
+id: ai-tools-efficient-ai-use-001
+topic: ai-tools
+subtopic: Efficient AI use
+hook: Treat an AI like a brilliant new coworker who knows nothing about your job.
+points:
+- Anthropic describes its AI as brilliant but new, lacking context on your norms and workflows.
+- The more precisely you explain what you want, the better the result.
+- Spell out your goal, your audience and what a good answer looks like.
+sources:
+- 'Anthropic Docs: Prompting best practices'
+tags:
+- prompting
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+fact_ids:
+- ai-tools-treat-an-ai-like-a-brilliant-new-coworke
+question: What would a brand new coworker need to know to do your task?
