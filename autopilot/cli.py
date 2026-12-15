@@ -10,7 +10,9 @@ import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, content, doctor, factbank, outbox, planner, render_image, safety
+from pathlib import Path
+
+from . import config, content, doctor, factbank, outbox, planner, render_image, safety, studio
 
 log = logging.getLogger("autopilot")
 
@@ -279,6 +281,60 @@ def cmd_run_daily(args) -> int:
     return 0
 
 
+def _selector(args) -> studio.Selector:
+    return studio.Selector(ids=args.ids or None, topic=args.topic, status=args.status, tag=args.tag,
+                           match=args.match, any_status=getattr(args, "any_status", False))
+
+
+def cmd_studio(args) -> int:
+    try:
+        return args.studio_fn(args)
+    except studio.StudioError as exc:
+        print(exc)
+        return 1
+
+
+def _studio_import(args) -> int:
+    new = studio.import_items(Path(args.file), dry_run=args.dry_run)
+    verb = "would create" if args.dry_run else "created"
+    print(f"{verb} {len(new)} draft(s):", ", ".join(i.id for i in new))
+    return 0
+
+
+def _studio_export(args) -> int:
+    items = _selector(args).pick(content.load_all())
+    print("wrote", studio.export_items(items, Path(args.out)), f"({len(items)} items)")
+    return 0
+
+
+def _studio_edit(args) -> int:
+    sets = {}
+    for kv in args.set or []:
+        key, _, value = kv.partition("=")
+        sets[key] = value
+    edit = studio.Edit(set_fields=sets or None, add_tags=args.add_tag, remove_tags=args.remove_tag,
+                       add_sources=args.add_source, remove_sources=args.remove_source,
+                       set_formats=args.set_formats, find=args.find, replace=args.replace)
+    changes = studio.bulk_edit(_selector(args), edit, dry_run=args.dry_run)
+    for item_id, diff in changes:
+        print(item_id, json.dumps(diff, ensure_ascii=False))
+    print(f"{'would change' if args.dry_run else 'changed'} {len(changes)} item(s)")
+    return 0
+
+
+def _studio_render(args) -> int:
+    items = _selector(args).pick(content.load_all())
+    outs = studio.bulk_render(items, _today(), backend=args.backend, formats=args.formats)
+    print(f"rendered {len(outs)} item(s) into {config.OUT_DIR}")
+    return 0
+
+
+def _studio_preview(args) -> int:
+    items = _selector(args).pick(content.load_all())
+    print("wrote", studio.preview(items, Path(args.out)), f"({len(items)} items)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="autopilot", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -319,6 +375,48 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--force", action="store_true", help="run even if something already published today")
     s.add_argument("--backend", default="edge", choices=["edge", "silent"])
     s.set_defaults(fn=cmd_run_daily)
+    st = sub.add_parser("studio", help="bulk create / edit / render / preview content")
+    st.set_defaults(fn=cmd_studio)
+    ss = st.add_subparsers(dest="studio_cmd", required=True)
+
+    def _sel(p, edit=False):
+        p.add_argument("--ids", nargs="+")
+        p.add_argument("--topic")
+        p.add_argument("--status", choices=content.STATUSES)
+        p.add_argument("--tag")
+        p.add_argument("--match", help="substring of the hook")
+        if edit:
+            p.add_argument("--any-status", action="store_true", help="also edit non-draft items")
+
+    s = ss.add_parser("import", help="create draft items from a .csv or .json file")
+    s.add_argument("file")
+    s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(studio_fn=_studio_import)
+    s = ss.add_parser("export", help="write selected items to .csv or .json")
+    s.add_argument("out")
+    _sel(s)
+    s.set_defaults(studio_fn=_studio_export)
+    s = ss.add_parser("edit", help="bulk edit tags, sources, formats, text (never status/id/topic)")
+    _sel(s, edit=True)
+    s.add_argument("--set", nargs="+", metavar="FIELD=VALUE")
+    s.add_argument("--add-tag", nargs="+")
+    s.add_argument("--remove-tag", nargs="+")
+    s.add_argument("--add-source", nargs="+")
+    s.add_argument("--remove-source", nargs="+")
+    s.add_argument("--set-formats", nargs="+", choices=["short", "post", "carousel", "text"])
+    s.add_argument("--find")
+    s.add_argument("--replace", default="")
+    s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(studio_fn=_studio_edit)
+    s = ss.add_parser("render", help="re-render selected items into out/ (no publishing)")
+    _sel(s)
+    s.add_argument("--formats", nargs="+", choices=["short", "post", "carousel", "text"])
+    s.add_argument("--backend", default="silent", choices=["edge", "silent"])
+    s.set_defaults(studio_fn=_studio_render)
+    s = ss.add_parser("preview", help="contact sheet of post images for selected items")
+    _sel(s)
+    s.add_argument("--out", default=str(config.OUT_DIR / "studio"))
+    s.set_defaults(studio_fn=_studio_preview)
     args = ap.parse_args(argv)
     safety.setup_logging()
     try:
