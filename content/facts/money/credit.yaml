@@ -1,0 +1,13 @@
+topic: money
+subtopic: Credit
+facts:
+- id: money-credit-score
+  claim: What goes into a FICO credit score?
+  details:
+  - Payment history makes up about 35% of a FICO score.
+  - Amounts owed is about 30%, and length of credit history about 15%.
+  - New credit and credit mix are each about 10%. Educational only.
+  sources:
+  - myfico
+  tags:
+  - credit

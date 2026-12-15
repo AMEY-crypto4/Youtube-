@@ -90,6 +90,13 @@
       "minLength": 10,
       "maxLength": 160,
       "description": "Discussion question that closes written posts and invites comments"
+    },
+    "fact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fact-bank ids this item was generated from"
     }
   }
 }

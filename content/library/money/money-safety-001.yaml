@@ -1,0 +1,23 @@
+id: money-safety-001
+topic: money
+subtopic: Safety
+hook: No real business or agency demands payment in gift cards.
+points:
+- The US Federal Trade Commission warns that gift card payment demands are a scam sign.
+- Scammers pretend to be tax agencies, utilities or family members.
+- If someone insists on gift cards, stop and hang up. Educational only, not advice.
+sources:
+- 'FTC Consumer Advice: Gift card scams'
+- 'FTC Consumer Advice: How to Avoid a Scam'
+tags:
+- scams
+- safety
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Has anyone ever tried to scam you?
+fact_ids:
+- money-gift-card-scams

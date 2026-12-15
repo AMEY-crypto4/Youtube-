@@ -1,0 +1,23 @@
+id: motivation-stoic-011
+topic: motivation
+subtopic: Stoicism
+hook: 'Epictetus: wish for things to happen as they do.'
+points:
+- Enchiridion 8 advises not to demand events go as you wish.
+- Wish instead that they happen as they actually do.
+- Then, he says, you will go on well.
+sources:
+- Epictetus, Enchiridion, chapter 8
+- 'Internet Encyclopedia of Philosophy: Epictetus'
+tags:
+- epictetus
+- acceptance
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What would change if you stopped demanding things go your way?
+fact_ids:
+- stoic-wish-as-it-is

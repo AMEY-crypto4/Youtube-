@@ -1,0 +1,23 @@
+id: psychology-habits-002
+topic: psychology
+subtopic: Habits
+hook: A simple if-then plan makes you likelier to follow through.
+points:
+- Psychologist Peter Gollwitzer calls these implementation intentions.
+- 'The format is: if situation X happens, then I will do Y.'
+- Studies show specific plans like this help people reach their goals more often than good intentions
+  alone.
+sources:
+- Gollwitzer (1999), American Psychologist
+tags:
+- habits
+- goals
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is your if-then plan for tomorrow?
+fact_ids:
+- habits-if-then

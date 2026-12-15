@@ -1,0 +1,23 @@
+id: facts-space-005
+topic: facts
+subtopic: Space
+hook: Saturn is less dense than water.
+points:
+- Saturn is made mostly of hydrogen and helium.
+- Its average density is about 0.69 grams per cubic centimetre; water is 1.
+- In theory, it would float in a bathtub big enough to hold it.
+sources:
+- 'NASA Science: Saturn'
+- 'NASA NSSDC: Saturn Fact Sheet'
+tags:
+- space
+- saturn
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What other planet fact still blows your mind?
+fact_ids:
+- space-saturn-density

@@ -1,0 +1,13 @@
+topic: money
+subtopic: Saving
+facts:
+- id: money-pay-yourself-first
+  claim: Pay yourself first.
+  details:
+  - The idea comes from George Clason's 1926 book The Richest Man in Babylon.
+  - Set aside part of each income as soon as it arrives, before spending.
+  - Saving first turns it from a leftover into a habit. Educational only.
+  sources:
+  - clason
+  tags:
+  - saving

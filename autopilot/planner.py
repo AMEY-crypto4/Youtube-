@@ -19,8 +19,11 @@ def already_published_on(day: date) -> bool:
     for line in config.PUBLISH_LOG.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        entry = json.loads(line)
-        if entry.get("date") == day.isoformat() and entry.get("ok"):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue  # a torn line must not stop the pipeline; `doctor` reports it
+        if isinstance(entry, dict) and entry.get("date") == day.isoformat() and entry.get("ok"):
             return True
     return False
 
@@ -59,3 +62,17 @@ def runway(items: list[Item]) -> dict:
         }
     finite = [t["days"] for t in topics.values() if t["days"] is not None]
     return {"topics": topics, "days": min(finite) if finite else 0.0}
+
+
+def published_ids() -> set[str]:
+    """Item ids that the publish log says went out successfully (a second guard against reposting)."""
+    ids: set[str] = set()
+    if config.PUBLISH_LOG.exists():
+        for line in config.PUBLISH_LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(entry, dict) and entry.get("ok") and entry.get("id") and entry.get("youtube_video_id"):
+                ids.add(entry["id"])
+    return ids

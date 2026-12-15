@@ -1,0 +1,66 @@
+topic: facts
+subtopic: Geography
+facts:
+- id: geography-russia-zones
+  claim: Russia spans 11 different time zones.
+  details:
+  - It is the largest country in the world by area.
+  - It stretches across eastern Europe and northern Asia.
+  - It has 11 time zones from Kaliningrad to Kamchatka.
+  sources:
+  - brit-russia
+  tags:
+  - russia
+- id: geography-canada-coast
+  claim: Canada has the longest coastline of any country.
+  details:
+  - Canada's coastline measures over 200,000 kilometres.
+  - That is more than any other country on Earth.
+  - 'It borders three oceans: the Atlantic, the Pacific and the Arctic.'
+  sources:
+  - brit-canada
+  - cia-canada
+  tags:
+  - canada
+- id: geography-everest
+  claim: Everest is 8,848.86 metres tall, as of 2020.
+  details:
+  - Nepal and China jointly announced the new height in December 2020.
+  - It replaced earlier figures that differed by a few metres.
+  - Heights are remeasured as surveying methods improve.
+  sources:
+  - brit-everest
+  tags:
+  - everest
+- id: geography-antarctica-desert
+  claim: The world's largest desert is not the Sahara.
+  details:
+  - A desert is defined by very little precipitation, not by heat.
+  - Antarctica receives so little that it counts as the largest desert.
+  - The Sahara is the largest hot desert.
+  sources:
+  - brit-antarctica
+  - brit-sahara
+  tags:
+  - desert
+- id: geography-baikal
+  claim: Lake Baikal holds about 20% of the world's unfrozen fresh water.
+  details:
+  - Lake Baikal in Siberia is the deepest lake on Earth, over 1,600 metres deep.
+  - It is also one of the oldest lakes, about 25 million years old.
+  - UNESCO lists it as a World Heritage Site.
+  sources:
+  - unesco-baikal
+  - brit-baikal
+  tags:
+  - lakes
+- id: geography-vatican
+  claim: Vatican City is the world's smallest country.
+  details:
+  - It covers only about 0.44 square kilometres.
+  - It sits entirely inside the city of Rome.
+  - It is an independent state led by the Pope.
+  sources:
+  - brit-vatican
+  tags:
+  - vatican

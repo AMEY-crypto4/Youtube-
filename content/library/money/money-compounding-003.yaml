@@ -1,0 +1,22 @@
+id: money-compounding-003
+topic: money
+subtopic: Compounding
+hook: Compound interest beats simple interest.
+points:
+- Simple interest pays only on your original amount.
+- 1,000 at 5% simple for 10 years grows to 1,500.
+- With 5% compounded yearly it grows to about 1,629. Educational only, not advice.
+sources:
+- Standard simple and compound interest formulas
+tags:
+- interest
+- compounding
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Would you have guessed the gap would be that big?
+fact_ids:
+- money-simple-vs-compound

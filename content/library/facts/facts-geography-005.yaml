@@ -1,0 +1,23 @@
+id: facts-geography-005
+topic: facts
+subtopic: Geography
+hook: Lake Baikal holds about 20% of the world's unfrozen fresh water.
+points:
+- Lake Baikal in Siberia is the deepest lake on Earth, over 1,600 metres deep.
+- It is also one of the oldest lakes, about 25 million years old.
+- UNESCO lists it as a World Heritage Site.
+sources:
+- 'UNESCO World Heritage Centre: Lake Baikal'
+- 'Britannica: Lake Baikal'
+tags:
+- baikal
+- lakes
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the most beautiful lake you have seen?
+fact_ids:
+- geography-baikal

@@ -1,0 +1,21 @@
+id: facts-animals-003
+topic: facts
+subtopic: Animals
+hook: Crows remember human faces.
+points:
+- Researchers in Seattle wore a mask while trapping wild crows.
+- Years later, crows scolded people wearing that mask.
+- Even crows that were never trapped joined in, so the warning spread.
+sources:
+- Marzluff et al. (2010), Animal Behaviour
+- Marzluff et al. (2012), PNAS
+tags:
+- crows
+- animals
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Do you think any animals recognise you?

@@ -1,0 +1,23 @@
+id: facts-body-003
+topic: facts
+subtopic: Human Body
+hook: Your brain uses about 20% of your energy.
+points:
+- The brain is only around 2% of your body weight.
+- Yet it uses roughly 20% of the energy your body burns at rest.
+- Thinking is expensive work, even when you are just sitting still.
+sources:
+- Raichle & Gusnard (2002), PNAS
+- 'Britannica: Human brain'
+tags:
+- brain
+- energy
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What helps your brain run at its best?
+fact_ids:
+- body-brain-energy

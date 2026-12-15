@@ -1,0 +1,87 @@
+topic: facts
+subtopic: Space
+facts:
+- id: space-sunlight-time
+  claim: Sunlight takes about 8 minutes to reach Earth.
+  details:
+  - The Sun is about 150 million kilometres from Earth.
+  - Light travels at roughly 300,000 kilometres per second.
+  - So the sunlight you feel left the Sun a little over 8 minutes ago.
+  sources:
+  - nasa-sun
+  tags:
+  - sun
+  - light
+- id: space-venus-day
+  claim: A day on Venus is longer than its year.
+  details:
+  - Venus takes about 243 Earth days to rotate once.
+  - It circles the Sun in about 225 Earth days.
+  - So one Venus day lasts longer than one Venus year.
+  sources:
+  - nasa-venus
+  tags:
+  - venus
+- id: space-jupiter-spot
+  claim: Jupiter has a storm wider than Earth.
+  details:
+  - The Great Red Spot is a giant storm on Jupiter.
+  - It is wider than our whole planet.
+  - It has been observed for well over a century, and has been shrinking.
+  sources:
+  - nasa-jupiter
+  - brit-great-red-spot
+  tags:
+  - jupiter
+- id: space-saturn-density
+  claim: Saturn is less dense than water.
+  details:
+  - Saturn is made mostly of hydrogen and helium.
+  - Its average density is about 0.69 grams per cubic centimetre; water is 1.
+  - In theory it would float in a bathtub big enough to hold it.
+  sources:
+  - nasa-saturn
+  - nssdc-saturn
+  tags:
+  - saturn
+- id: space-olympus-mons
+  claim: Mars has a volcano about 2.5 times taller than Everest.
+  details:
+  - Olympus Mons rises roughly 22 kilometres above its surroundings.
+  - Mount Everest's summit is about 8.8 kilometres above sea level.
+  - It is the tallest known volcano in the solar system.
+  sources:
+  - nasa-mars
+  - brit-olympus-mons
+  tags:
+  - mars
+- id: space-neptune-year
+  claim: Neptune has only completed one orbit since its discovery.
+  details:
+  - Neptune takes about 165 Earth years to orbit the Sun.
+  - It was discovered in 1846.
+  - It completed its first full orbit since then in 2011.
+  sources:
+  - nasa-neptune
+  tags:
+  - neptune
+- id: space-mercury-year
+  claim: A year on Mercury lasts just 88 Earth days.
+  details:
+  - Mercury is the closest planet to the Sun.
+  - It completes an orbit in about 88 Earth days.
+  - It is also the smallest planet in our solar system.
+  sources:
+  - nasa-mercury
+  tags:
+  - mercury
+- id: space-moon-footprints
+  claim: Footprints on the Moon could last a very long time.
+  details:
+  - The Moon has no meaningful atmosphere, so no wind or rain.
+  - Little erodes the Apollo bootprints apart from rare micrometeorite impacts.
+  - They sit there much as the astronauts left them.
+  sources:
+  - nasa-moon
+  tags:
+  - moon

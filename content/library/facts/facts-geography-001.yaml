@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: Which country or place would you like a fact about next?
+fact_ids:
+- geography-russia-zones

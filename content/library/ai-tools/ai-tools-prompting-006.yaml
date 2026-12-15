@@ -1,0 +1,18 @@
+id: ai-tools-prompting-006
+topic: ai-tools
+subtopic: Prompting
+hook: Ask your AI for the strongest counterargument.
+points:
+- 'After it agrees with you, ask: what is the best argument against this?'
+- AI tends to go along with your framing.
+- Testing both sides gives you a fairer picture.
+tags:
+- prompting
+- thinking
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What belief would you like to stress-test?

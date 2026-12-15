@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from autopilot import captions, config, content, outbox, planner, render_image
+from autopilot import captions, config, content, factbank, outbox, planner, render_image
 
 
 def _item(**over):
@@ -94,3 +94,40 @@ def test_short_renders_to_1080x1920(tmp_path, monkeypatch):
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(out / "short.mp4")]).decode().strip()
     assert probe == "1080,1920"
     assert (out / "captions.json").exists() and (out / "text-posts.json").exists() and (out / "post.png").exists()
+
+
+def test_factbank_is_valid_and_sourced():
+    facts = factbank.load_facts()
+    assert len(facts) >= 50
+    assert factbank.validate(facts) == []
+
+
+def test_factbank_catches_unknown_source():
+    f = factbank.Fact(data={"id": "x-1", "claim": "A claim", "details": ["A detail line here."], "sources": ["nope"]},
+                      topic="facts", subtopic="Space", path=Path("/tmp/facts/s.yaml"))
+    assert any("unknown source id" in p for p in factbank.validate([f], {}))
+
+
+def test_draft_from_fact_is_always_draft():
+    f = factbank.load_facts()[0]
+    item = factbank.make_draft(f, factbank.load_sources(), 1)
+    assert item["status"] == "draft" and item["fact_ids"] == [f.id] and item["sources"]
+    assert content.validate_all([content.Item(data=item, path=Path(f"/tmp/{item['topic']}/{item['id']}.yaml"))]) == []
+
+
+def test_refresh_detects_changed_pages():
+    src = {"a": {"name": "A", "url": "https://x/a"}, "b": {"name": "B", "url": "https://x/b"}, "c": {"name": "C", "url": None}}
+    first = factbank.refresh(src, fetch=lambda u: "v1 " + u, hashes={})
+    assert sorted(first["new"]) == ["a", "b"] and not first["changed"]
+    second = factbank.refresh(src, fetch=lambda u: ("v2 " if u.endswith("a") else "v1 ") + u, hashes=first["hashes"])
+    assert second["changed"] == ["a"] and not second["new"]
+    broken = factbank.refresh(src, fetch=lambda u: (_ for _ in ()).throw(OSError("down")), hashes=first["hashes"])
+    assert set(broken["failed"]) == {"a", "b"}
+
+
+def test_propose_drops_quotes_not_on_the_page():
+    page = "The octopus has three hearts and its blood is blue because it uses copper."
+    reply = ('[{"claim":"Real","details":["Three hearts."],"evidence_quote":"The octopus has three hearts and its blood is blue"},'
+             '{"claim":"Invented","details":["Made up."],"evidence_quote":"Octopuses can solve any maths problem instantly"}]')
+    got = factbank.propose("s", {"url": "https://x"}, page, [], ask=lambda p: reply)
+    assert [c["claim"] for c in got] == ["Real"]

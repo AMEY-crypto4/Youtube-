@@ -1,0 +1,23 @@
+id: money-investing-002
+topic: money
+subtopic: Investing
+hook: The first index fund for everyday investors launched in 1976.
+points:
+- John Bogle's Vanguard launched its first index mutual fund for individual investors in 1976.
+- An index fund aims to track a market index rather than beat it.
+- Such funds often have lower costs than actively managed ones. Educational only, not advice.
+sources:
+- 'Vanguard: Our history'
+- 'Investor.gov: Mutual Funds and ETFs'
+tags:
+- investing
+- indexfunds
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Did you know index funds are this recent?
+fact_ids:
+- money-index-fund

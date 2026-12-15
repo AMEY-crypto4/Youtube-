@@ -1,0 +1,23 @@
+id: facts-space-007
+topic: facts
+subtopic: Space
+hook: Mars has a volcano about 2.5 times taller than Everest.
+points:
+- Olympus Mons on Mars rises roughly 22 kilometres above its surroundings.
+- Mount Everest's summit is about 8.8 kilometres above sea level.
+- It is the tallest known volcano in the solar system.
+sources:
+- 'NASA Science: Mars'
+- 'Britannica: Olympus Mons'
+tags:
+- space
+- mars
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Would you climb it if you could?
+fact_ids:
+- space-olympus-mons

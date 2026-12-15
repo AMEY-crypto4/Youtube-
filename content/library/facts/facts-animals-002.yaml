@@ -1,0 +1,23 @@
+id: facts-animals-002
+topic: facts
+subtopic: Animals
+hook: Sharks are older than trees.
+points:
+- The earliest sharks appeared roughly 450 million years ago.
+- The first true forests grew around 380 million years ago.
+- Sharks have been swimming for far longer than trees have been standing.
+sources:
+- 'Britannica: Shark'
+- 'Britannica: Devonian Period'
+tags:
+- sharks
+- evolution
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which ancient animal would you most like to see alive?
+fact_ids:
+- animals-shark-trees

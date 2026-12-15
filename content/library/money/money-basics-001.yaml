@@ -1,0 +1,22 @@
+id: money-basics-001
+topic: money
+subtopic: Basics
+hook: Inflation quietly shrinks what your money can buy.
+points:
+- Inflation is the rise in the general level of prices over time.
+- If prices rise 3% a year, something costing 100 today costs about 134 in ten years.
+- This is why money sitting idle slowly loses purchasing power. Educational only, not advice.
+sources:
+- 'US Bureau of Labor Statistics: Consumer Price Index'
+tags:
+- inflation
+- money
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What costs more today than you remember?
+fact_ids:
+- money-inflation

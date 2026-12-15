@@ -19,3 +19,5 @@ formats:
 - text
 status: draft
 question: What return rate do you use when you plan? Tell us below.
+fact_ids:
+- money-rule-of-72

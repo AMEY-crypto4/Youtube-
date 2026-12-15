@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import shutil
 import sys
@@ -11,7 +12,9 @@ from zoneinfo import ZoneInfo
 
 from pathlib import Path
 
-from . import config, content, outbox, planner, render_image, studio
+from . import config, content, doctor, factbank, outbox, planner, render_image, safety, studio
+
+log = logging.getLogger("autopilot")
 
 
 def _today() -> date:
@@ -20,17 +23,107 @@ def _today() -> date:
 
 def _log(entry: dict) -> None:
     config.PUBLISH_LOG.parent.mkdir(parents=True, exist_ok=True)
+    entry = {**entry, "at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds")}
+    if "error" in entry:
+        entry["error"] = safety.redact(entry["error"])[:500]
     with config.PUBLISH_LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
 
 
 def cmd_validate(args) -> int:
-    problems = config.check_brand() + content.validate_all()
+    problems = config.check_brand() + content.validate_all() + factbank.validate()
     for p in problems:
         print("PROBLEM:", p)
     items = content.load_all()
-    print(f"{len(items)} items checked, {len(problems)} problem(s).")
+    print(f"{len(items)} items and {len(factbank.load_facts())} facts checked, {len(problems)} problem(s).")
     return 1 if problems else 0
+
+
+def cmd_facts(args) -> int:
+    import yaml
+
+    facts, sources = factbank.load_facts(), factbank.load_sources()
+    if args.action == "stats":
+        st = factbank.stats(facts, sources)
+        for topic, subs in st["by"].items():
+            print(f"{topic:<12}{sum(subs.values()):>4} facts  " + ", ".join(f"{k} {v}" for k, v in subs.items()))
+        print(f"\n{len(facts)} facts | {st['sources']} sources | {st['with_url']} with a link | {st['verified']} link-checked")
+        used = factbank.used_fact_ids()
+        print(f"{len([f for f in facts if f.id not in used])} facts not yet turned into drafts")
+        for w in factbank.coverage_warnings(facts, sources) if args.warnings else []:
+            print("WARN:", w)
+        return 0
+    if args.action == "list":
+        for f in facts:
+            if args.topic and f.topic != args.topic:
+                continue
+            print(f"{f.id:<34}[{f.topic}/{f.subtopic}] {f.claim[:70]}")
+        return 0
+    if args.action == "verify":
+        results = factbank.verify_urls(sources, only_unverified=not args.all)
+        bad = {k: v for k, v in results.items() if v != "ok"}
+        for sid, r in results.items():
+            print(f"{r:<12} {sid}  {sources[sid]['url']}")
+        if args.write:
+            today = _today().isoformat()
+            for sid, r in results.items():
+                if r == "ok":
+                    sources[sid]["verified_on"] = today
+                    sources[sid].pop("link_status", None)
+                elif not r.startswith("error"):
+                    sources[sid]["link_status"] = r
+            factbank.SOURCES_FILE.write_text(yaml.safe_dump(sources, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
+        print(f"\n{len(results) - len(bad)} ok, {len(bad)} not ok")
+        return 1 if bad else 0
+    if args.action == "update":
+        import yaml as _y
+
+        report = factbank.refresh(sources)
+        print(f"visited {len(report['texts'])} sources | changed {len(report['changed'])} | first seen {len(report['new'])} | unreachable {len(report['failed'])}")
+        for sid, why in report["failed"].items():
+            print(f"  UNREACHABLE {sid}: {why}")
+        for sid in report["changed"]:
+            print(f"  CHANGED {sid}")
+        factbank.save_hashes(report["hashes"])
+        for sid in report["texts"]:
+            sources[sid]["verified_on"] = _today().isoformat()
+            sources[sid].pop("link_status", None)
+        for sid in report["failed"]:
+            sources[sid]["link_status"] = "unreachable on " + _today().isoformat()
+        factbank.SOURCES_FILE.write_text(_y.safe_dump(sources, sort_keys=False, allow_unicode=True, width=140), encoding="utf-8")
+        cands = []
+        if args.propose:
+            known = [f.claim for f in facts]
+            targets = report["changed"] + report["new"] if not args.all else list(report["texts"])
+            for sid in targets[: args.max_sources]:
+                cands += factbank.propose(sid, sources[sid], report["texts"][sid], known)
+        path = factbank.write_inbox(cands, _today().isoformat())
+        print(f"{len(cands)} candidate fact(s) for review" + (f" in {path.relative_to(config.ROOT)}" if path else ""))
+        return 0
+    if args.action == "draft":
+        used = factbank.used_fact_ids()
+        by_id = {f.id: f for f in facts}
+        pool = [by_id[i] for i in args.ids] if args.ids else [f for f in facts if f.id not in used and (not args.topic or f.topic == args.topic)][: args.limit]
+        existing = {i.id for i in content.load_all()}
+        made = []
+        for f in pool:
+            n = 1
+            while factbank.make_draft(f, sources, n)["id"] in existing:
+                n += 1
+            item = factbank.make_draft(f, sources, n)
+            if len(item["hook"]) > factbank.MAX_HOOK:
+                print(f"skip {f.id}: hook is over {factbank.MAX_HOOK} characters; add a short 'hook' to the fact")
+                continue
+            folder = config.LIBRARY / item["topic"]
+            folder.mkdir(parents=True, exist_ok=True)
+            content.Item(data=item, path=folder / f"{item['id']}.yaml").save()
+            existing.add(item["id"])
+            made.append(item["id"])
+        print("created drafts:", ", ".join(made) or "(none)")
+        return 0
+    return 1
 
 
 def cmd_status(args) -> int:
@@ -99,52 +192,92 @@ def cmd_brand_sheet(args) -> int:
     return 0
 
 
+def cmd_doctor(args) -> int:
+    return doctor.main()
+
+
+def cmd_clear_inflight(args) -> int:
+    marker = safety.inflight()
+    if not marker:
+        print("no unfinished upload marker")
+        return 0
+    print("clearing marker for", marker.get("id"), "- only do this after checking the channel for a duplicate")
+    safety.clear_inflight()
+    return 0
+
+
+def _fail_item(item, day: date, exc: Exception) -> None:
+    msg = safety.redact(f"{type(exc).__name__}: {exc}")
+    item.data["status"] = "failed"
+    item.data["notes"] = f"{day}: {msg}"[:500]
+    item.save()
+    _log({"date": day.isoformat(), "id": item.id, "ok": False, "error": msg})
+    log.error("FAILED %s: %s", item.id, msg)
+
+
 def cmd_run_daily(args) -> int:
     day = date.fromisoformat(args.date) if args.date else _today()
-    problems = config.check_brand() + content.validate_all()
+    tz_problem = safety.check_timezone(os.environ.get("PUBLISH_TZ"))
+    problems = ([tz_problem] if tz_problem else []) + config.check_brand() + content.validate_all()
     if problems:
         print("\n".join("PROBLEM: " + p for p in problems))
+        return 1
+    live = safety.is_live(args.dry_run)
+    reason = safety.kill_reason()
+    if reason and os.environ.get("AUTOPUBLISH", "").lower() == "true" and not args.dry_run:
+        print(f"KILL SWITCH ACTIVE ({reason}): rendering only, nothing will be published.")
+    marker = safety.inflight()
+    if live and marker:
+        print(f"STOPPED: an earlier upload of {marker.get('id')} never recorded its result, so it may already be on the channel. "
+              "Check YouTube, then run: python -m autopilot clear-inflight")
         return 1
     if planner.already_published_on(day) and not args.force:
         print(f"{day}: already published today, nothing to do.")
         return 0
-    items = content.load_all()
+    already = planner.published_ids()
+    items = [i for i in content.load_all() if i.id not in already]
     item = planner.pick_next(items, day)
     if item is None:
         print("NO APPROVED CONTENT AVAILABLE. Approve more drafts (python -m autopilot approve --all).")
         return 1
     print(f"{day}: selected {item.id} [{item.topic}]")
     shutil.rmtree(config.OUT_DIR / f"{day.isoformat()}-{item.id}", ignore_errors=True)
+    video_id = ""
     try:
         out = outbox.build(item, day, backend=args.backend)
         print("rendered to", out)
         from .publishers import youtube
 
-        live = os.environ.get("AUTOPUBLISH", "").lower() == "true" and not args.dry_run
-        video_id = ""
-        if live and "short" in item.formats:
-            if not youtube.credentials_present():
-                raise RuntimeError("AUTOPUBLISH is on but YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not all set")
-            text = json.loads((out / "captions.json").read_text(encoding="utf-8"))
-            tags = [*config.topic_cfg(item.topic)["hashtags"], *item.tags]
-            video_id = youtube.upload(out / "short.mp4", text["youtube_title"], text["youtube_description"], tags)
-            print("uploaded to YouTube:", video_id)
-        elif not live:
+        if not live:
             print("DRY RUN: rendered but not published (set repo variable AUTOPUBLISH=true to go live).")
             return 0
+        if "short" in item.formats:
+            if not youtube.credentials_present():
+                raise RuntimeError("AUTOPUBLISH is on but YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not all set")
+            youtube.privacy()  # fail before uploading on a bad YT_PRIVACY
+            text = json.loads((out / "captions.json").read_text(encoding="utf-8"))
+            tags = [*config.topic_cfg(item.topic)["hashtags"], *item.tags]
+            safety.mark_inflight(item.id, day.isoformat())
+            try:
+                video_id = youtube.upload(out / "short.mp4", text["youtube_title"], text["youtube_description"], tags)
+            except youtube.UploadError as exc:
+                if not exc.ambiguous:
+                    safety.clear_inflight()  # definitely nothing was created: safe to retry later
+                else:
+                    log.error("upload outcome unknown; leaving in-flight marker so nothing is posted twice")
+                raise
+            print("uploaded to YouTube:", video_id)
     except Exception as exc:
-        item.data["status"] = "failed"
-        item.data["notes"] = f"{day}: {type(exc).__name__}: {exc}"[:500]
-        item.save()
-        _log({"date": day.isoformat(), "id": item.id, "ok": False, "error": str(exc)[:500]})
-        print("FAILED:", exc)
+        _fail_item(item, day, exc)
         return 1
+    # Record the result first, then drop the marker: a crash in between is caught by the marker.
     item.data["status"] = "published"
     item.data["published_on"] = day.isoformat()
     if video_id:
         item.data["youtube_video_id"] = video_id
     item.save()
     _log({"date": day.isoformat(), "id": item.id, "ok": True, "youtube_video_id": video_id})
+    safety.clear_inflight()
     return 0
 
 
@@ -209,6 +342,17 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("status", help="show the content buffer and runway")
     s.add_argument("--fail-below", action="store_true", help="exit 2 when runway is under the minimum")
     s.set_defaults(fn=cmd_status)
+    s = sub.add_parser("facts", help="the fact bank: stats, list, verify links, turn facts into drafts")
+    s.add_argument("action", choices=["stats", "list", "verify", "update", "draft"])
+    s.add_argument("ids", nargs="*", help="fact ids (draft only)")
+    s.add_argument("--topic")
+    s.add_argument("--limit", type=int, default=5, help="draft: how many unused facts")
+    s.add_argument("--warnings", action="store_true", help="stats: show soft source-coverage warnings")
+    s.add_argument("--all", action="store_true", help="verify: re-check links already verified")
+    s.add_argument("--write", action="store_true", help="verify: record results in sources.yaml")
+    s.add_argument("--propose", action="store_true", help="update: ask Claude (needs ANTHROPIC_API_KEY) for new candidate facts from changed pages")
+    s.add_argument("--max-sources", type=int, default=15, help="update --propose: cap on pages sent to the model")
+    s.set_defaults(fn=cmd_facts)
     s = sub.add_parser("plan", help="preview what will publish on the next N days")
     s.add_argument("--days", type=int, default=14)
     s.set_defaults(fn=cmd_plan)
@@ -222,6 +366,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--formats", nargs="+", choices=["short", "post", "carousel", "text"])
     s.add_argument("--backend", default="edge", choices=["edge", "silent"])
     s.set_defaults(fn=cmd_render)
+    sub.add_parser("doctor", help="health check: tools, config, kill switch, credentials, runway").set_defaults(fn=cmd_doctor)
+    sub.add_parser("clear-inflight", help="clear the unfinished-upload marker after checking the channel").set_defaults(fn=cmd_clear_inflight)
     sub.add_parser("brand-sheet", help="render brand/preview.png").set_defaults(fn=cmd_brand_sheet)
     s = sub.add_parser("run-daily", help="pick today's item, render it, publish it")
     s.add_argument("--date")
@@ -272,7 +418,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", default=str(config.OUT_DIR / "studio"))
     s.set_defaults(studio_fn=_studio_preview)
     args = ap.parse_args(argv)
-    return args.fn(args)
+    safety.setup_logging()
+    try:
+        return args.fn(args)
+    except ValueError as exc:  # e.g. a malformed --date or YT_PRIVACY: a clean message, not a traceback
+        print("ERROR:", safety.redact(exc))
+        return 1
 
 
 if __name__ == "__main__":

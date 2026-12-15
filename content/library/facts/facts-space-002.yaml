@@ -1,0 +1,22 @@
+id: facts-space-002
+topic: facts
+subtopic: Space
+hook: Sunlight takes about 8 minutes to reach Earth.
+points:
+- The Sun is about 150 million kilometres from Earth.
+- Light travels at roughly 300,000 kilometres per second.
+- So the sunlight you feel left the Sun a little over 8 minutes ago.
+sources:
+- 'NASA Science: Sun facts'
+tags:
+- space
+- sun
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What would you do with an extra 8 minutes of sunlight?
+fact_ids:
+- space-sunlight-time

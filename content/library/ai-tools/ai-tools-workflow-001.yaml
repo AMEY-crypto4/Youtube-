@@ -1,0 +1,18 @@
+id: ai-tools-workflow-001
+topic: ai-tools
+subtopic: Workflow
+hook: Let AI draft, then you decide.
+points:
+- Ask AI for a rough first draft or a list of options.
+- You choose, edit and fact-check the result.
+- Using it this way saves time while keeping your judgement in charge.
+tags:
+- workflow
+- ai
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which task would you hand to AI for a first draft?

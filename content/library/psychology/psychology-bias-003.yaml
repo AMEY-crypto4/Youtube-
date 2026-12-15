@@ -1,0 +1,22 @@
+id: psychology-bias-003
+topic: psychology
+subtopic: Biases
+hook: 'Confirmation bias: we look for proof we are right.'
+points:
+- Peter Wason showed in 1960 that people tend to test ideas by seeking only supporting examples.
+- We notice evidence that agrees with us and skim past evidence that does not.
+- 'Ask yourself: what would change my mind?'
+sources:
+- Wason (1960), Quarterly Journal of Experimental Psychology
+tags:
+- bias
+- thinking
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: When did you last change your mind because of new evidence?
+fact_ids:
+- bias-confirmation

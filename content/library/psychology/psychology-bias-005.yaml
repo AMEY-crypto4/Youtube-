@@ -1,0 +1,23 @@
+id: psychology-bias-005
+topic: psychology
+subtopic: Biases
+hook: 'Anchoring: the first number you hear shapes your guess.'
+points:
+- Tversky and Kahneman spun a wheel rigged to land on 10 or 65.
+- People then estimated the share of African countries in the UN.
+- Those who saw 10 guessed about 25; those who saw 65 guessed about 45.
+sources:
+- Tversky & Kahneman (1974), Science
+- Kahneman, Thinking, Fast and Slow (2011)
+tags:
+- bias
+- anchoring
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Where have you been anchored by a price?
+fact_ids:
+- bias-anchoring
