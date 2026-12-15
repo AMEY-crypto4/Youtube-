@@ -34,7 +34,7 @@ jobs:
       TTS_VOICE: ${{ vars.TTS_VOICE }}
       PUBLISH_KILL: ${{ vars.PUBLISH_KILL }}   # set to 1 to stop all uploads instantly (or add config/KILL_SWITCH)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: true   # needed to push state back; no other step uses the token
       - uses: actions/setup-python@v5
