@@ -1,241 +1,298 @@
-# Source registry. Every fact cites these by id. `url: null` means no link recorded yet.
-# `verified_on` is set by `python -m autopilot facts verify --write` after the link loads.
 nasa-sun:
   name: 'NASA Science: Sun Facts'
   url: https://science.nasa.gov/sun/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-venus:
   name: 'NASA Science: Venus Facts'
   url: https://science.nasa.gov/venus/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-jupiter:
   name: 'NASA Science: Jupiter Facts'
   url: https://science.nasa.gov/jupiter/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-saturn:
   name: 'NASA Science: Saturn Facts'
   url: https://science.nasa.gov/saturn/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-mars:
   name: 'NASA Science: Mars Facts'
   url: https://science.nasa.gov/mars/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-neptune:
   name: 'NASA Science: Neptune Facts'
   url: https://science.nasa.gov/neptune/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-mercury:
   name: 'NASA Science: Mercury Facts'
   url: https://science.nasa.gov/mercury/facts/
   type: official
+  verified_on: '2026-12-21'
 nasa-moon:
   name: 'NASA Science: Earth''s Moon Facts'
   url: https://science.nasa.gov/moon/facts/
   type: official
+  verified_on: '2026-12-21'
 nssdc-saturn:
   name: 'NASA NSSDC: Saturn Fact Sheet'
   url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html
   type: official
+  verified_on: '2026-12-21'
 brit-olympus-mons:
   name: 'Britannica: Olympus Mons'
   url: https://www.britannica.com/place/Olympus-Mons
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-great-red-spot:
   name: 'Britannica: Great Red Spot'
   url: https://www.britannica.com/place/Great-Red-Spot
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-octopus:
   name: 'Britannica: Octopus'
   url: https://www.britannica.com/animal/octopus
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-blue-whale:
   name: 'Britannica: Blue whale'
   url: https://www.britannica.com/animal/blue-whale
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 noaa-blue-whale:
   name: 'NOAA Fisheries: Blue Whale'
   url: https://www.fisheries.noaa.gov/species/blue-whale
   type: official
+  verified_on: '2026-12-21'
 brit-shark:
   name: 'Britannica: Shark'
   url: https://www.britannica.com/animal/shark
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-cheetah:
   name: 'Britannica: Cheetah'
   url: https://www.britannica.com/animal/cheetah-mammal
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-hummingbird:
   name: 'Britannica: Hummingbird'
   url: https://www.britannica.com/animal/hummingbird
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 nobel-1973:
   name: 'Nobel Prize: Physiology or Medicine 1973'
   url: https://www.nobelprize.org/prizes/medicine/1973/summary/
   type: official
+  verified_on: '2026-12-21'
 brit-von-frisch:
   name: 'Britannica: Karl von Frisch'
   url: https://www.britannica.com/biography/Karl-von-Frisch
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-skeleton:
   name: 'Britannica: Human skeleton'
   url: https://www.britannica.com/science/human-skeleton
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-brain:
   name: 'Britannica: Human brain'
   url: https://www.britannica.com/science/human-brain
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-rbc:
   name: 'Britannica: Red blood cell'
   url: https://www.britannica.com/science/red-blood-cell
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-skin:
   name: 'Britannica: Human skin'
   url: https://www.britannica.com/science/human-skin
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-heart:
   name: 'Britannica: Human heart'
   url: https://www.britannica.com/science/human-heart
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 raichle-2002:
   name: 'Raichle & Gusnard (2002), PNAS: Appraising the brain''s energy budget'
   url: https://doi.org/10.1073/pnas.172399499
   type: journal
+  link_status: unreachable on 2026-12-21
 usgs-water-body:
   name: 'USGS Water Science School: The Water in You'
   url: https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body
   type: official
+  verified_on: '2026-12-21'
 brit-russia:
   name: 'Britannica: Russia'
   url: https://www.britannica.com/place/Russia
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-canada:
   name: 'Britannica: Canada'
   url: https://www.britannica.com/place/Canada
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 cia-canada:
   name: 'CIA World Factbook: Canada'
   url: https://www.cia.gov/the-world-factbook/countries/canada/
   type: official
+  verified_on: '2026-12-21'
 brit-everest:
   name: 'Britannica: Mount Everest'
   url: https://www.britannica.com/place/Mount-Everest
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-antarctica:
   name: 'Britannica: Antarctica'
   url: https://www.britannica.com/place/Antarctica
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-sahara:
   name: 'Britannica: Sahara'
   url: https://www.britannica.com/place/Sahara-desert-Africa
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 unesco-baikal:
   name: 'UNESCO World Heritage Centre: Lake Baikal'
   url: https://whc.unesco.org/en/list/754
   type: official
+  verified_on: '2026-12-21'
 brit-baikal:
   name: 'Britannica: Lake Baikal'
   url: https://www.britannica.com/place/Lake-Baikal
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-vatican:
   name: 'Britannica: Vatican City'
   url: https://www.britannica.com/place/Vatican-City
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 oxford-history:
   name: 'University of Oxford: History of the University'
   url: https://www.ox.ac.uk/about/organisation/history
   type: official
+  link_status: unreachable on 2026-12-21
 brit-tenochtitlan:
   name: 'Britannica: Tenochtitlan'
   url: https://www.britannica.com/place/Tenochtitlan
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-rosetta:
   name: 'Britannica: Rosetta Stone'
   url: https://www.britannica.com/topic/Rosetta-Stone
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-champollion:
   name: 'Britannica: Jean-Francois Champollion'
   url: https://www.britannica.com/biography/Jean-Francois-Champollion
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-cleopatra:
   name: 'Britannica: Cleopatra VII'
   url: https://www.britannica.com/biography/Cleopatra-queen-of-Egypt
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-giza:
   name: 'Britannica: Pyramids of Giza'
   url: https://www.britannica.com/topic/Pyramids-of-Giza
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-apollo11:
   name: 'Britannica: Apollo 11'
   url: https://www.britannica.com/topic/Apollo-11
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-gutenberg:
   name: 'Britannica: Johannes Gutenberg'
   url: https://www.britannica.com/biography/Johannes-Gutenberg
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-berlin-wall:
   name: 'Britannica: Berlin Wall'
   url: https://www.britannica.com/topic/Berlin-Wall
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 gilovich-2000:
   name: 'Gilovich, Medvec & Savitsky (2000), JPSP: The spotlight effect in social judgment'
   url: https://doi.org/10.1037/0022-3514.78.2.211
   type: journal
+  link_status: unreachable on 2026-12-21
 kruger-dunning-1999:
   name: 'Kruger & Dunning (1999), JPSP: Unskilled and unaware of it'
   url: https://doi.org/10.1037/0022-3514.77.6.1121
   type: journal
+  link_status: unreachable on 2026-12-21
 lally-2009:
   name: 'Lally et al. (2009), European Journal of Social Psychology: How are habits formed'
   url: https://doi.org/10.1002/ejsp.674
   type: journal
+  link_status: unreachable on 2026-12-21
 wason-1960:
   name: 'Wason (1960), Quarterly Journal of Experimental Psychology: On the failure to eliminate hypotheses'
   url: https://doi.org/10.1080/17470216008416717
   type: journal
+  link_status: unreachable on 2026-12-21
 arkes-blumer-1985:
   name: 'Arkes & Blumer (1985), Organizational Behavior and Human Decision Processes: The psychology of sunk cost'
   url: https://doi.org/10.1016/0749-5978(85)90049-4
   type: journal
+  verified_on: '2026-12-21'
 tversky-kahneman-1974:
   name: 'Tversky & Kahneman (1974), Science: Judgment under uncertainty'
   url: https://doi.org/10.1126/science.185.4157.1124
   type: journal
+  link_status: unreachable on 2026-12-21
 kahneman-tversky-1979:
   name: 'Kahneman & Tversky (1979), Econometrica: Prospect theory'
   url: https://doi.org/10.2307/1914185
   type: journal
+  verified_on: '2026-12-21'
 darley-latane-1968:
   name: 'Darley & Latane (1968), JPSP: Bystander intervention in emergencies'
   url: https://doi.org/10.1037/h0025589
   type: journal
+  link_status: unreachable on 2026-12-21
 roediger-karpicke-2006:
   name: 'Roediger & Karpicke (2006), Psychological Science: Test-enhanced learning'
   url: https://doi.org/10.1111/j.1467-9280.2006.00012.x
   type: journal
+  link_status: unreachable on 2026-12-21
 loftus-palmer-1974:
   name: 'Loftus & Palmer (1974), JVLVB: Reconstruction of automobile destruction'
   url: https://doi.org/10.1016/S0022-5371(74)80011-3
   type: journal
+  verified_on: '2026-12-21'
 wood-2002:
   name: 'Wood, Quinn & Kashy (2002), JPSP: Habits in everyday life'
   url: https://doi.org/10.1037/0022-3514.83.6.1281
   type: journal
+  link_status: unreachable on 2026-12-21
 zajonc-1968:
   name: 'Zajonc (1968), JPSP Monograph: Attitudinal effects of mere exposure'
   url: https://doi.org/10.1037/h0025848
   type: journal
+  link_status: unreachable on 2026-12-21
 kahneman-1993:
   name: 'Kahneman et al. (1993), Psychological Science: When more pain is preferred to less'
   url: https://doi.org/10.1111/j.1467-9280.1993.tb00589.x
   type: journal
+  link_status: unreachable on 2026-12-21
 gollwitzer-1999:
   name: 'Gollwitzer (1999), American Psychologist: Implementation intentions'
   url: https://doi.org/10.1037/0003-066X.54.7.493
   type: journal
+  link_status: unreachable on 2026-12-21
 ebbinghaus-1885:
   name: Ebbinghaus (1885), Uber das Gedachtnis
   url: https://archive.org/details/berdasgedchtnisu00ebbigoog
   type: primary
+  link_status: unreachable on 2026-12-21
 kahneman-book:
   name: Kahneman, Thinking, Fast and Slow (2011)
   url: null
@@ -244,18 +301,22 @@ markowitz-1952:
   name: 'Markowitz (1952), The Journal of Finance: Portfolio Selection'
   url: https://doi.org/10.1111/j.1540-6261.1952.tb01525.x
   type: journal
+  link_status: unreachable on 2026-12-21
 bls-cpi:
   name: 'US Bureau of Labor Statistics: Consumer Price Index'
   url: https://www.bls.gov/cpi/
   type: official
+  link_status: unreachable on 2026-12-21
 vanguard-history:
   name: 'Vanguard: Our history'
   url: https://about.vanguard.com/who-we-are/a-remarkable-history/
   type: official
+  verified_on: '2026-12-21'
 myfico:
   name: 'myFICO: What''s in my FICO Scores?'
   url: https://www.myfico.com/credit-education/whats-in-your-credit-score
   type: official
+  verified_on: '2026-12-21'
 warren-tyagi:
   name: Warren & Tyagi, All Your Worth (2005)
   url: null
@@ -268,10 +329,12 @@ investopedia-72:
   name: 'Investopedia: Rule of 72'
   url: https://www.investopedia.com/terms/r/ruleof72.asp
   type: other
+  link_status: unreachable on 2026-12-21
 econlib-oc:
   name: 'Library of Economics and Liberty: Opportunity Cost'
   url: https://www.econlib.org/library/Enc/OpportunityCost.html
   type: encyclopedia
+  verified_on: '2026-12-21'
 ftc-giftcards:
   name: 'FTC Consumer Advice: Gift card scams'
   url: null
@@ -280,10 +343,12 @@ mit-enchiridion:
   name: Epictetus, Enchiridion (trans. Carter)
   url: http://classics.mit.edu/Epictetus/epicench.html
   type: primary
+  verified_on: '2026-12-21'
 mit-meditations:
   name: Marcus Aurelius, Meditations (trans. Long)
   url: http://classics.mit.edu/Antoninus/meditations.html
   type: primary
+  verified_on: '2026-12-21'
 seneca-letters:
   name: Seneca, Letters to Lucilius
   url: null
@@ -296,35 +361,44 @@ sep-stoicism:
   name: 'Stanford Encyclopedia of Philosophy: Stoicism'
   url: https://plato.stanford.edu/entries/stoicism/
   type: encyclopedia
+  verified_on: '2026-12-21'
 sep-seneca:
   name: 'Stanford Encyclopedia of Philosophy: Seneca'
   url: https://plato.stanford.edu/entries/seneca/
   type: encyclopedia
+  verified_on: '2026-12-21'
 sep-marcus:
   name: 'Stanford Encyclopedia of Philosophy: Marcus Aurelius'
   url: https://plato.stanford.edu/entries/marcus-aurelius/
   type: encyclopedia
+  verified_on: '2026-12-21'
 sep-epictetus:
   name: 'Stanford Encyclopedia of Philosophy: Epictetus'
   url: https://plato.stanford.edu/entries/epictetus/
   type: encyclopedia
+  verified_on: '2026-12-21'
 iep-epictetus:
   name: 'Internet Encyclopedia of Philosophy: Epictetus'
   url: https://iep.utm.edu/epictetus/
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 brit-stoicism:
   name: 'Britannica: Stoicism'
   url: https://www.britannica.com/topic/Stoicism
   type: encyclopedia
+  link_status: unreachable on 2026-12-21
 anthropic-prompting:
   name: 'Anthropic documentation: Prompt engineering overview'
   url: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview
   type: official
+  verified_on: '2026-12-21'
 investopedia-compound:
   name: 'Investopedia: Compound Interest'
   url: https://www.investopedia.com/terms/c/compoundinterest.asp
   type: other
+  link_status: unreachable on 2026-12-21
 investopedia-simple:
   name: 'Investopedia: Simple Interest'
   url: https://www.investopedia.com/terms/s/simple_interest.asp
   type: other
+  link_status: unreachable on 2026-12-21
