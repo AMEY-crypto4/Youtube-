@@ -1,0 +1,20 @@
+id: facts-space-008
+topic: facts
+subtopic: Space
+hook: A year on Mercury lasts just 88 Earth days.
+points:
+- Mercury orbits the Sun once every 88 Earth days.
+- It is the closest planet to the Sun and moves fastest.
+- A year there is shorter than a season here.
+sources:
+- 'NASA Science: Mercury facts'
+tags:
+- space
+- mercury
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: If you lived on Mercury, how often would you celebrate your birthday?

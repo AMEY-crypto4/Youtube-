@@ -1,0 +1,20 @@
+id: facts-space-003
+topic: facts
+subtopic: Space
+hook: The Sun is big enough to hold about 1.3 million Earths.
+points:
+- The Sun's volume is roughly 1.3 million times Earth's.
+- Its width is about 109 times Earth's width.
+- Yet it is only an average-sized star.
+sources:
+- 'NASA Science: Sun facts'
+tags:
+- space
+- sun
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the biggest thing you have ever stood next to?

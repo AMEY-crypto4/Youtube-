@@ -1,0 +1,22 @@
+id: facts-tech-002
+topic: facts
+subtopic: Tech
+hook: Your keyboard layout dates back to the 1870s.
+points:
+- The QWERTY layout came from the Sholes and Glidden typewriter.
+- It was sold by Remington from 1873.
+- We still use it on phones and computers today.
+sources:
+- 'Smithsonian Magazine: The Story of the QWERTY keyboard'
+- 'Britannica: QWERTY'
+tags:
+- tech
+- keyboard
+- history
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Have you ever tried a different keyboard layout?

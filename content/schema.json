@@ -76,10 +76,20 @@
         "failed"
       ]
     },
+    "style": {
+      "type": "string",
+      "enum": ["standard", "tf", "number", "list", "quote"]
+    },
     "published_on": {
       "type": "string"
     },
     "youtube_video_id": {
+      "type": "string"
+    },
+    "facebook_reel_id": {
+      "type": "string"
+    },
+    "instagram_media_id": {
       "type": "string"
     },
     "notes": {

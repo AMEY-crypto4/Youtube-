@@ -1,0 +1,20 @@
+id: facts-body-005
+topic: facts
+subtopic: Human Body
+hook: Adults have 206 bones, but babies have around 300.
+points:
+- Many of a baby's bones are partly soft cartilage.
+- As children grow, some of these bones fuse together.
+- By adulthood the count settles at 206.
+sources:
+- 'Britannica: Human skeleton'
+tags:
+- body
+- bones
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Did you know that fact already?

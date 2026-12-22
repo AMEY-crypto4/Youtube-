@@ -1,0 +1,21 @@
+id: facts-history-006
+topic: facts
+subtopic: History
+hook: The Great Pyramid of Giza is over 4,500 years old.
+points:
+- It was built for the pharaoh Khufu around 2560 BCE.
+- It was the tallest human-made structure for thousands of years.
+- It stands near modern Cairo, Egypt.
+sources:
+- 'Britannica: Pyramids of Giza'
+- 'UNESCO World Heritage: Memphis and its Necropolis'
+tags:
+- history
+- egypt
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Would you have helped build it?

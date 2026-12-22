@@ -1,0 +1,21 @@
+id: facts-tech-001
+topic: facts
+subtopic: Tech
+hook: The first website went live in 1991.
+points:
+- Tim Berners-Lee created the World Wide Web at CERN.
+- The first website explained what the web was.
+- The web was made free for everyone to use in 1993.
+sources:
+- 'CERN: A short history of the Web'
+tags:
+- tech
+- internet
+- history
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What was the first website you remember visiting?

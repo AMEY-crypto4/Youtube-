@@ -8,9 +8,9 @@ import os
 import shutil
 import sys
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from pathlib import Path
 
 from . import config, content, doctor, factbank, outbox, planner, render_image, safety, studio
 
@@ -215,6 +215,48 @@ def _fail_item(item, day: date, exc: Exception) -> None:
     log.error("FAILED %s: %s", item.id, msg)
 
 
+def _post_meta(out: Path) -> tuple[dict[str, str], list[str]]:
+    """Post the Reel to Facebook and Instagram when their credentials are set.
+
+    Never raises: YouTube has already succeeded by now, and failing the item would make it
+    retry (and double-post). Problems are recorded on the item and in the publish log instead.
+    """
+    from .publishers import meta
+
+    ids: dict[str, str] = {}
+    notes: list[str] = []
+    text = json.loads((out / "captions.json").read_text(encoding="utf-8"))
+    for key, name, ready, post, caption in (
+        ("facebook_reel_id", "Facebook", meta.facebook_ready, meta.post_facebook_reel, text["facebook"]),
+        ("instagram_media_id", "Instagram", meta.instagram_ready, meta.post_instagram_reel, text["instagram"]),
+    ):
+        if not ready():
+            continue
+        try:
+            ids[key] = post(out / "short.mp4", caption)
+            print(f"posted to {name}:", ids[key])
+        except Exception as exc:  # noqa: BLE001
+            flag = " (may exist: check the page before retrying)" if getattr(exc, "ambiguous", False) else ""
+            notes.append(safety.redact(f"{name} failed{flag}: {exc}"))
+            log.error("%s", notes[-1])
+    return ids, notes
+
+
+def cmd_export(args) -> int:
+    from . import export
+
+    items = content.load_all()
+    if args.ids:
+        items = [i for i in items if i.id in args.ids]
+    dest = Path(args.dest)
+    for item in items:
+        if not args.manifest_only:
+            export.export_item(item, dest, backend=args.backend)
+            print("exported", item.id)
+    print(export.write_manifest(content.load_all(), dest), "items in manifest")
+    return 0
+
+
 def cmd_run_daily(args) -> int:
     day = date.fromisoformat(args.date) if args.date else _today()
     tz_problem = safety.check_timezone(os.environ.get("PUBLISH_TZ"))
@@ -243,6 +285,8 @@ def cmd_run_daily(args) -> int:
     print(f"{day}: selected {item.id} [{item.topic}]")
     shutil.rmtree(config.OUT_DIR / f"{day.isoformat()}-{item.id}", ignore_errors=True)
     video_id = ""
+    meta_ids: dict[str, str] = {}
+    meta_notes: list[str] = []
     try:
         out = outbox.build(item, day, backend=args.backend)
         print("rendered to", out)
@@ -267,6 +311,8 @@ def cmd_run_daily(args) -> int:
                     log.error("upload outcome unknown; leaving in-flight marker so nothing is posted twice")
                 raise
             print("uploaded to YouTube:", video_id)
+        if "short" in item.formats:
+            meta_ids, meta_notes = _post_meta(out)
     except Exception as exc:
         _fail_item(item, day, exc)
         return 1
@@ -275,8 +321,12 @@ def cmd_run_daily(args) -> int:
     item.data["published_on"] = day.isoformat()
     if video_id:
         item.data["youtube_video_id"] = video_id
+    item.data.update(meta_ids)
+    if meta_notes:
+        item.data["notes"] = safety.redact(f"{day}: " + " | ".join(meta_notes))[:500]
     item.save()
-    _log({"date": day.isoformat(), "id": item.id, "ok": True, "youtube_video_id": video_id})
+    _log({"date": day.isoformat(), "id": item.id, "ok": True, "youtube_video_id": video_id, **meta_ids,
+          **({"meta_problems": meta_notes} if meta_notes else {})})
     safety.clear_inflight()
     return 0
 
@@ -364,16 +414,22 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("render", help="render one item to out/ without publishing")
     s.add_argument("id")
     s.add_argument("--formats", nargs="+", choices=["short", "post", "carousel", "text"])
-    s.add_argument("--backend", default="edge", choices=["edge", "silent"])
+    s.add_argument("--backend", default=(os.environ.get("TTS_BACKEND") or "kokoro"), choices=["kokoro", "edge", "azure", "silent"])
     s.set_defaults(fn=cmd_render)
     sub.add_parser("doctor", help="health check: tools, config, kill switch, credentials, runway").set_defaults(fn=cmd_doctor)
     sub.add_parser("clear-inflight", help="clear the unfinished-upload marker after checking the channel").set_defaults(fn=cmd_clear_inflight)
     sub.add_parser("brand-sheet", help="render brand/preview.png").set_defaults(fn=cmd_brand_sheet)
+    s = sub.add_parser("export", help="render items (video + image) into a folder with manifest.json; publishes nothing")
+    s.add_argument("dest")
+    s.add_argument("ids", nargs="*")
+    s.add_argument("--backend", choices=["kokoro", "edge", "azure", "silent"], default=(os.environ.get("TTS_BACKEND") or "kokoro"))
+    s.add_argument("--manifest-only", action="store_true")
+    s.set_defaults(fn=cmd_export)
     s = sub.add_parser("run-daily", help="pick today's item, render it, publish it")
     s.add_argument("--date")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--force", action="store_true", help="run even if something already published today")
-    s.add_argument("--backend", default="edge", choices=["edge", "silent"])
+    s.add_argument("--backend", default=(os.environ.get("TTS_BACKEND") or "kokoro"), choices=["kokoro", "edge", "azure", "silent"])
     s.set_defaults(fn=cmd_run_daily)
     st = sub.add_parser("studio", help="bulk create / edit / render / preview content")
     st.set_defaults(fn=cmd_studio)
@@ -411,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
     s = ss.add_parser("render", help="re-render selected items into out/ (no publishing)")
     _sel(s)
     s.add_argument("--formats", nargs="+", choices=["short", "post", "carousel", "text"])
-    s.add_argument("--backend", default="silent", choices=["edge", "silent"])
+    s.add_argument("--backend", default="silent", choices=["kokoro", "edge", "azure", "silent"])
     s.set_defaults(studio_fn=_studio_render)
     s = ss.add_parser("preview", help="contact sheet of post images for selected items")
     _sel(s)

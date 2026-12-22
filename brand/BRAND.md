@@ -6,10 +6,10 @@ Everything visual comes from `brand/brand.yaml`. Change a value there and every 
 
 | | |
 |---|---|
-| Name / handle | **Curio Daily** / `@curiodaily` (set in `brand.name`, `brand.handle`) |
+| Name / handle | **Mind Snacks** / `@MindSnacks` (backup `@MindSnacksDaily`) (set in `brand.name`, `brand.handle`) |
 | Logo | `brand/logo.png` if present (square, transparent PNG); otherwise a monogram circle from `brand.short_name` |
-| Tagline | "One real thing worth learning, every day." |
-| Fonts | Poppins Bold (headlines), SemiBold (carousel points, video lines), Regular (body, notes). SIL Open Font License, bundled in `brand/fonts/` |
+| Tagline | "Snack smart. Daily." |
+| Fonts | Fredoka Bold / SemiBold (headlines, points, video lines), Nunito Regular (body, notes). SIL Open Font License, bundled in `brand/fonts/`. Palette: snack yellow `#FFD23F`, midnight ink `#1B1437`, bite coral `#FF5A36`, fresh mint `#3DDC97`. Channel art, watermark and thumbnail templates are in `brand/kit/` |
 
 ## One layout, five colour worlds
 
@@ -23,7 +23,7 @@ The **layout never changes**: logo and name top-left, topic chip, headline, body
 | Money Habits | Money Habits | lime `#A3E635` |
 | Stoic Wisdom | Stoic Wisdom | orange `#FB923C` |
 
-The master accent `#FFC43D` (gold) is reserved for the logo, handle and footer rule on every asset.
+The master accent `#FFD23F` (snack yellow) is reserved for the logo, handle and footer rule on every asset.
 
 ## Voice and writing rules
 

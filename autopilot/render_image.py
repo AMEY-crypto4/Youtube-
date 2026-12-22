@@ -67,6 +67,19 @@ def _background(w: int, h: int, topic: str, seed: str) -> Image.Image:
     return Image.alpha_composite(img, overlay)
 
 
+def _watermark(img: Image.Image, top: int = MARGIN) -> Image.Image:
+    """Subtle handle mark (brand.yaml `watermark`) in the top-right, level with the logo row."""
+    wm = config.brand().get("watermark")
+    if not wm:
+        return img
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text(
+        (img.width - wm["margin"], top + 36), config.brand()["brand"]["handle"],
+        font=_font("semibold", wm["size"]), fill=(*hex_rgb(config.brand()["colors"]["text"]), int(255 * wm["opacity"])), anchor="rm",
+    )
+    return Image.alpha_composite(img, layer)
+
+
 def _logo(d: ImageDraw.ImageDraw, img: Image.Image, x: int, y: int, size: int = 72) -> None:
     logo_file = config.ROOT / "brand" / "logo.png"
     if logo_file.exists():
@@ -166,7 +179,7 @@ def render_post(item: Item, out: Path) -> Path:
     _draw_note(d, note_lines, note_font, MARGIN, foot_y - 14, muted)
     _footer(d, w, foot_y)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(out)
+    _watermark(img).convert("RGB").save(out)
     return out
 
 
@@ -194,7 +207,7 @@ def render_carousel(item: Item, out_dir: Path) -> list[Path]:
     img, d = base(0)
     f, lines, _ = _fit(item.hook, "bold", inner_w, 620, 96, 56, 1.2)
     _text_block(d, lines, f, MARGIN, 400, text_c, 1.2)
-    p = out_dir / "slide-1.png"; img.convert("RGB").save(p); paths.append(p)
+    p = out_dir / "slide-1.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     # points
     for n, point in enumerate(item.points, start=1):
         img, d = base(n)
@@ -204,13 +217,13 @@ def render_carousel(item: Item, out_dir: Path) -> list[Path]:
         if n == len(item.points):
             nf, nl = _note_lines(item, inner_w)
             _draw_note(d, nl, nf, MARGIN, h - 170, muted)
-        p = out_dir / f"slide-{n + 1}.png"; img.convert("RGB").save(p); paths.append(p)
+        p = out_dir / f"slide-{n + 1}.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     # closing CTA
     img, d = base(total - 1)
     f, lines, _ = _fit(_cta_line(item), "bold", inner_w, 520, 78, 50, 1.25)
     y = _text_block(d, lines, f, MARGIN, 420, text_c, 1.25) + 30
     d.text((MARGIN, y), b["brand"]["handle"], font=_font("bold", 64), fill=hex_rgb(b["colors"]["accent"]))
-    p = out_dir / f"slide-{total}.png"; img.convert("RGB").save(p); paths.append(p)
+    p = out_dir / f"slide-{total}.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     return paths
 
 
@@ -258,7 +271,7 @@ def render_video_frame(item: Item, kind: str, text: str, index: int, total: int,
         d.rounded_rectangle((x0, bar_y, x0 + seg_w, bar_y + 10), 5, fill=accent if i <= index else (120, 120, 150))
     _footer(d, w, 1480)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(out)
+    _watermark(img, 230).convert("RGB").save(out)
     return out
 
 
@@ -278,7 +291,7 @@ def render_brand_sheet(items: list[Item], out: Path) -> Path:
         d.rounded_rectangle((x, 230, x + 190, 330), 14, fill=hex_rgb(col), outline=(255, 255, 255), width=2)
         d.text((x + 95, 355), f"{name}\n{col}", font=_font("regular", 24), fill=hex_rgb(b["colors"]["text_muted"]), anchor="ma", align="center")
         x += 220
-    d.text((80, 470), "Poppins Bold / SemiBold / Regular", font=_font("bold", 40), fill=hex_rgb(b["colors"]["accent"]))
+    d.text((80, 470), "Fredoka Bold / SemiBold + Nunito Regular", font=_font("bold", 40), fill=hex_rgb(b["colors"]["accent"]))
     # one sample post per topic
     by_topic: dict[str, Item] = {}
     for it in items:
@@ -308,4 +321,98 @@ def render_brand_sheet(items: list[Item], out: Path) -> Path:
         y += 74
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
+    return out
+
+
+# ---------------------------------------------------------------- video format frames (styles.py)
+def _pill(d, cx: int, y: int, label: str, fill, ink, size: int = 52, left: bool = False) -> None:
+    f = _font("bold", size)
+    w = int(f.getlength(label)) + 90
+    if left:
+        cx = MARGIN + w // 2
+    d.rounded_rectangle((cx - w // 2, y, cx + w // 2, y + size + 50), (size + 50) // 2, fill=fill)
+    d.text((cx, y + (size + 50) / 2), label, font=f, fill=ink, anchor="mm")
+
+
+def _centered(d, lines, font, cx: int, y: int, fill, gap: float = 1.22) -> int:
+    for line in lines:
+        d.text((cx, y), line, font=font, fill=fill, anchor="ma")
+        y += int(font.size * gap)
+    return y
+
+
+def render_style_frame(item: Item, seg, index: int, total: int, out: Path) -> Path:
+    """Frames for the non-standard formats. Same brand chrome, different composition."""
+    b = config.brand()
+    w, h = b["video"]["width"], b["video"]["height"]
+    colors = b["colors"]
+    ink, text_c, muted = hex_rgb(colors["ink"]), hex_rgb(colors["text"]), hex_rgb(colors["text_muted"])
+    coral, mint, yellow = hex_rgb(colors["coral"]), hex_rgb(colors["mint"]), hex_rgb(colors["accent"])
+    topic_accent = hex_rgb(config.topic_cfg(item.topic)["accent"])
+    inner_w, cx = w - 2 * MARGIN, w // 2
+    kind = seg.kind
+    flat = kind.startswith("quote")
+    if flat:
+        img = Image.new("RGBA", (w, h), (*ink, 255))
+        ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(ov).ellipse((w - 520, h - 760, w + 380, h + 140), fill=(*yellow, 26))
+        img = Image.alpha_composite(img, ov)
+    elif kind == "reveal":
+        img = _background(w, h, "money", f"{item.id}-reveal")   # green world = "correct"
+    else:
+        img = _background(w, h, item.topic, f"{item.id}-v{index}")
+    d = ImageDraw.Draw(img)
+    _chrome(img, d, item.topic, item.subtopic, 230, 400)
+    top, bottom = 540, 1290
+
+    if kind == "tf_q":
+        _pill(d, cx, 560, "TRUE OR FALSE?", coral, text_c, 56)
+        f, lines, _ = _fit(seg.text, "bold", inner_w, 560, 96, 56, 1.2)
+        _centered(d, lines, f, cx, 760 + (560 - len(lines) * int(f.size * 1.2)) // 2, text_c, 1.2)
+    elif kind == "count":
+        d.ellipse((cx - 330, 620, cx + 330, 1280), outline=yellow, width=18)
+        d.text((cx, 950), seg.text, font=_font("bold", 520), fill=yellow, anchor="mm")
+        d.text((cx, 1360), "Think about it…", font=_font("semibold", 54), fill=muted, anchor="mm")
+    elif kind == "reveal":
+        d.ellipse((cx - 190, 560, cx + 190, 940), fill=mint)
+        d.line([(cx - 95, 750), (cx - 25, 830), (cx + 100, 670)], fill=ink, width=40, joint="curve")
+        d.text((cx, 1090), "TRUE", font=_font("bold", 190), fill=mint, anchor="mm")
+        f, lines, _ = _fit(item.hook, "semibold", inner_w, 300, 56, 40, 1.25)
+        _centered(d, lines, f, cx, 1230, text_c, 1.25)
+    elif kind == "number":
+        num = seg.extra
+        nf = _font("bold", 460)
+        while nf.getlength(num) > inner_w and nf.size > 110:
+            nf = _font("bold", nf.size - 10)
+        d.text((cx, 720), num, font=nf, fill=yellow, anchor="mm")
+        d.line((cx - 140, 960, cx + 140, 960), fill=coral, width=12)
+        f, lines, _ = _fit(seg.text, "bold", inner_w, 380, 70, 44, 1.2)
+        _centered(d, lines, f, cx, 1010, text_c, 1.2)
+    elif kind == "list_hook":
+        _pill(d, 0, 560, f"{len(item.points)} QUICK SNACKS", yellow, ink, 44, left=True)
+        f, lines, _ = _fit(seg.text, "bold", inner_w, 560, 96, 56, 1.2)
+        _text_block(d, lines, f, MARGIN, 740, text_c, 1.2)
+    elif kind == "list_point":
+        d.text((MARGIN - 6, 560), f"0{seg.extra}", font=_font("bold", 300), fill=coral)
+        f, lines, _ = _fit(seg.text, "semibold", inner_w, 520, 70, 44, 1.3)
+        _text_block(d, lines, f, MARGIN, 900, text_c, 1.3)
+    elif kind == "quote_hook":
+        d.text((MARGIN - 10, 480), "\u201c", font=_font("bold", 420), fill=yellow)
+        f, lines, _ = _fit(seg.text, "bold", inner_w, 600, 88, 52, 1.25)
+        _text_block(d, lines, f, MARGIN, 800, text_c, 1.25)
+    elif kind == "quote_point":
+        d.rounded_rectangle((MARGIN, 600, MARGIN + 14, 1180), 7, fill=coral)
+        f, lines, _ = _fit(seg.text, "semibold", inner_w - 60, 600, 68, 44, 1.35)
+        _text_block(d, lines, f, MARGIN + 54, 600, text_c, 1.35)
+
+    nf, nl = _note_lines(item, inner_w, source=index >= total - 3, disclaimer=kind not in ("tf_q", "count"), max_lines=3)
+    _draw_note(d, nl, nf, MARGIN, 1400, muted)
+    bar_y, gap = 1420, 12
+    seg_w = (inner_w - gap * (total - 1)) / total
+    for i in range(total):
+        x0 = MARGIN + i * (seg_w + gap)
+        d.rounded_rectangle((x0, bar_y, x0 + seg_w, bar_y + 10), 5, fill=(mint if kind == "reveal" else topic_accent) if i <= index else (120, 120, 150))
+    _footer(d, w, 1480)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    _watermark(img, 230).convert("RGB").save(out)
     return out

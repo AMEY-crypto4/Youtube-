@@ -32,6 +32,9 @@ jobs:
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}       # private (default) | unlisted | public
       PUBLISH_TZ: ${{ vars.PUBLISH_TZ }}       # e.g. Asia/Kolkata (default UTC)
       TTS_VOICE: ${{ vars.TTS_VOICE }}
+      TTS_BACKEND: ${{ vars.TTS_BACKEND }}     # kokoro (default, free, local) | edge (unofficial) | azure (official)
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       PUBLISH_KILL: ${{ vars.PUBLISH_KILL }}   # set to 1 to stop all uploads instantly (or add config/KILL_SWITCH)
     steps:
       - uses: actions/checkout@v4
@@ -44,12 +47,20 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -r requirements.txt -c requirements.lock
+      - name: Cache the local voice model (about 350 MB, downloaded once)
+        uses: actions/cache@v4
+        with:
+          path: .cache/kokoro
+          key: kokoro-model-v1
 
       - name: Health check (fails fast on bad config, kill switch state, unfinished upload)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python -m autopilot doctor
 
       - name: Render and publish today's item
@@ -59,6 +70,9 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python -m autopilot run-daily ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
 
       - name: Keep assets for manual sharing (WhatsApp, Instagram, etc.)
