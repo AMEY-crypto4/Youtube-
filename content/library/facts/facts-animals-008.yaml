@@ -1,0 +1,23 @@
+id: facts-animals-008
+topic: facts
+subtopic: Animals
+hook: Axolotls can regrow lost limbs.
+points:
+- These salamanders can regenerate legs, tails and parts of their heart.
+- Scientists study them to learn how regrowth works.
+- Axolotls are native to lakes near Mexico City and are critically endangered in the
+  wild.
+sources:
+- 'Britannica: Axolotl'
+- 'IUCN Red List: Ambystoma mexicanum'
+tags:
+- animals
+- axolotl
+- science
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Which animal superpower would you borrow?

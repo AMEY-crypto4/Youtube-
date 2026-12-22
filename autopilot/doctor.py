@@ -47,6 +47,10 @@ def run() -> tuple[list[str], list[str], list[str]]:
     if live and os.environ.get("YT_PRIVACY", "").strip().lower() == "public":
         warn.append("YT_PRIVACY=public: uploads go straight to the public channel")
 
+    from .publishers import meta
+
+    for name, ready in (("Facebook", meta.facebook_ready()), ("Instagram", meta.instagram_ready())):
+        (ok if ready else warn).append(f"{name} posting {'configured' if ready else 'not configured (skipped)'}")
     marker = safety.inflight()
     if marker:
         err.append(f"unfinished upload marker for {marker.get('id')}: check the channel, then run 'python -m autopilot clear-inflight'")

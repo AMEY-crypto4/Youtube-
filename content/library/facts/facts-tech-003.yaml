@@ -1,0 +1,21 @@
+id: facts-tech-003
+topic: facts
+subtopic: Tech
+hook: The first computer bug was a real moth.
+points:
+- In 1947, operators of the Harvard Mark II found a moth stuck in a relay.
+- 'They taped it into the logbook with the note: first actual case of bug being found.'
+- Engineers had used the word bug for faults long before that.
+sources:
+- 'Smithsonian National Museum of American History: Log book with computer bug'
+tags:
+- tech
+- history
+- computers
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What is the strangest bug you have ever hit?

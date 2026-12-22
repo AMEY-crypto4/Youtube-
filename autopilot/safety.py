@@ -23,7 +23,7 @@ T = TypeVar("T")
 
 KILL_FILE = config.ROOT / "config" / "KILL_SWITCH"
 INFLIGHT_FILE = config.ROOT / "data" / "inflight.json"
-SECRET_ENV_VARS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+SECRET_ENV_VARS = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "META_PAGE_TOKEN", "AZURE_SPEECH_KEY", "GH_TOKEN", "GITHUB_TOKEN")
 # Shapes of Google / GitHub credentials, redacted even when the env var is not set.
 _SECRET_PATTERNS = [
     re.compile(r"ya29\.[0-9A-Za-z_\-]{20,}"),                 # Google OAuth access token
@@ -31,6 +31,7 @@ _SECRET_PATTERNS = [
     re.compile(r"GOCSPX-[0-9A-Za-z_\-]{10,}"),                # Google OAuth client secret
     re.compile(r"AIza[0-9A-Za-z_\-]{30,}"),                   # Google API key
     re.compile(r"gh[pousr]_[0-9A-Za-z]{30,}"),                # GitHub tokens
+    re.compile(r"EAA[0-9A-Za-z]{30,}"),                      # Meta access token
     re.compile(r"github_pat_[0-9A-Za-z_]{30,}"),
     re.compile(r"(?i)(client_secret|refresh_token|access_token|authorization)(\"?\s*[:=]\s*\"?)(?:Bearer\s+)?[^\s\"',&]{8,}"),
 ]

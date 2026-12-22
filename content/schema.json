@@ -82,6 +82,12 @@
     "youtube_video_id": {
       "type": "string"
     },
+    "facebook_reel_id": {
+      "type": "string"
+    },
+    "instagram_media_id": {
+      "type": "string"
+    },
     "notes": {
       "type": "string"
     },

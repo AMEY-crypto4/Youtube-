@@ -20,6 +20,14 @@ def _ffmpeg(*args: str) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
+def _motion(dur: float, v: dict) -> str:
+    """Slow push-in so the frame is never fully static (keeps retention up on Shorts/Reels)."""
+    frames = max(1, round(dur * v["fps"]))
+    w, h = v["width"], v["height"]
+    return (f"scale={w * 2}:{h * 2},zoompan=z='1+0.05*on/{frames}':d={frames}"
+            f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={v['fps']},format=yuv420p")
+
+
 def render_short(item: Item, out_dir: Path, backend: str = "edge") -> Path:
     v = config.brand()["video"]
     pad = v["pad_seconds"]
@@ -33,9 +41,9 @@ def render_short(item: Item, out_dir: Path, backend: str = "edge") -> Path:
         dur = tts.duration(audio) + pad
         part = work / f"part-{i}.mp4"
         _ffmpeg(
-            "-loop", "1", "-framerate", str(v["fps"]), "-i", str(frame), "-i", str(audio),
+            "-i", str(frame), "-i", str(audio),
             "-t", f"{dur:.3f}",
-            "-vf", "format=yuv420p",
+            "-vf", _motion(dur, v),
             "-af", f"apad=pad_dur={pad},aresample=48000,aformat=channel_layouts=stereo",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(v["fps"]),
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000",

@@ -67,6 +67,19 @@ def _background(w: int, h: int, topic: str, seed: str) -> Image.Image:
     return Image.alpha_composite(img, overlay)
 
 
+def _watermark(img: Image.Image, top: int = MARGIN) -> Image.Image:
+    """Subtle handle mark (brand.yaml `watermark`) in the top-right, level with the logo row."""
+    wm = config.brand().get("watermark")
+    if not wm:
+        return img
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text(
+        (img.width - wm["margin"], top + 36), config.brand()["brand"]["handle"],
+        font=_font("semibold", wm["size"]), fill=(*hex_rgb(config.brand()["colors"]["text"]), int(255 * wm["opacity"])), anchor="rm",
+    )
+    return Image.alpha_composite(img, layer)
+
+
 def _logo(d: ImageDraw.ImageDraw, img: Image.Image, x: int, y: int, size: int = 72) -> None:
     logo_file = config.ROOT / "brand" / "logo.png"
     if logo_file.exists():
@@ -166,7 +179,7 @@ def render_post(item: Item, out: Path) -> Path:
     _draw_note(d, note_lines, note_font, MARGIN, foot_y - 14, muted)
     _footer(d, w, foot_y)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(out)
+    _watermark(img).convert("RGB").save(out)
     return out
 
 
@@ -194,7 +207,7 @@ def render_carousel(item: Item, out_dir: Path) -> list[Path]:
     img, d = base(0)
     f, lines, _ = _fit(item.hook, "bold", inner_w, 620, 96, 56, 1.2)
     _text_block(d, lines, f, MARGIN, 400, text_c, 1.2)
-    p = out_dir / "slide-1.png"; img.convert("RGB").save(p); paths.append(p)
+    p = out_dir / "slide-1.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     # points
     for n, point in enumerate(item.points, start=1):
         img, d = base(n)
@@ -204,13 +217,13 @@ def render_carousel(item: Item, out_dir: Path) -> list[Path]:
         if n == len(item.points):
             nf, nl = _note_lines(item, inner_w)
             _draw_note(d, nl, nf, MARGIN, h - 170, muted)
-        p = out_dir / f"slide-{n + 1}.png"; img.convert("RGB").save(p); paths.append(p)
+        p = out_dir / f"slide-{n + 1}.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     # closing CTA
     img, d = base(total - 1)
     f, lines, _ = _fit(_cta_line(item), "bold", inner_w, 520, 78, 50, 1.25)
     y = _text_block(d, lines, f, MARGIN, 420, text_c, 1.25) + 30
     d.text((MARGIN, y), b["brand"]["handle"], font=_font("bold", 64), fill=hex_rgb(b["colors"]["accent"]))
-    p = out_dir / f"slide-{total}.png"; img.convert("RGB").save(p); paths.append(p)
+    p = out_dir / f"slide-{total}.png"; _watermark(img).convert("RGB").save(p); paths.append(p)
     return paths
 
 
@@ -258,7 +271,7 @@ def render_video_frame(item: Item, kind: str, text: str, index: int, total: int,
         d.rounded_rectangle((x0, bar_y, x0 + seg_w, bar_y + 10), 5, fill=accent if i <= index else (120, 120, 150))
     _footer(d, w, 1480)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(out)
+    _watermark(img, 230).convert("RGB").save(out)
     return out
 
 

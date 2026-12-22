@@ -1,0 +1,21 @@
+id: facts-animals-007
+topic: facts
+subtopic: Animals
+hook: An elephant is pregnant for about 22 months.
+points:
+- That is the longest pregnancy of any land animal.
+- A newborn elephant calf can weigh around 100 kilograms.
+- Calves are cared for by a whole herd of relatives.
+sources:
+- 'Britannica: Elephant'
+- 'WWF: African elephant'
+tags:
+- animals
+- elephant
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: What animal fact surprised you most as a kid?

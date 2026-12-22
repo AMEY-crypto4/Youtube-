@@ -1,0 +1,20 @@
+id: facts-space-009
+topic: facts
+subtopic: Space
+hook: A year on Mars lasts almost two Earth years.
+points:
+- Mars takes about 687 Earth days to orbit the Sun.
+- That is roughly 1.9 Earth years.
+- A Martian day is close to ours, at about 24 hours and 37 minutes.
+sources:
+- 'NASA Science: Mars facts'
+tags:
+- space
+- mars
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: Would you want to live on Mars for a whole Martian year?

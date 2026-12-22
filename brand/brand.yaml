@@ -16,6 +16,12 @@ colors:
   text_muted: "#D9D9EB"
   accent: "#FFD23F"             # master accent: logo, footer, progress bar
 
+# Subtle handle watermark on every video frame, post and slide, top right, clear of the text.
+watermark:
+  opacity: 0.4       # 0 = invisible, 1 = solid
+  size: 30          # font size in px
+  margin: 80        # distance from the right edge
+
 fonts:                          # Fredoka (titles) + Nunito (body), SIL Open Font License (see brand/fonts/OFL-*.txt)
   bold: "brand/fonts/Fredoka-Bold.ttf"
   semibold: "brand/fonts/Fredoka-SemiBold.ttf"
@@ -75,7 +81,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  voice: "en-US-AndrewMultilingualNeural"   # overridden by TTS_VOICE env var if set
+  voice: "en-US-AvaMultilingualNeural"   # overridden by TTS_VOICE env var if set
   rate: "+0%"
   pad_seconds: 0.45                          # pause after each spoken line
 

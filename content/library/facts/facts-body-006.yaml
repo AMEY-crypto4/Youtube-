@@ -1,0 +1,22 @@
+id: facts-body-006
+topic: facts
+subtopic: Human Body
+hook: Adults need at least seven hours of sleep.
+points:
+- Sleep experts recommend seven or more hours a night for adults.
+- Regularly sleeping less is linked to health problems.
+- Teenagers need more, around eight to ten hours.
+sources:
+- 'CDC: How much sleep do I need?'
+- American Academy of Sleep Medicine
+tags:
+- body
+- sleep
+- health
+formats:
+- short
+- post
+- carousel
+- text
+status: draft
+question: How many hours did you sleep last night?

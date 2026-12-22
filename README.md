@@ -61,6 +61,7 @@ Studio selectors: `--ids`, `--topic`, `--status`, `--tag`, `--match` (hook subst
 | Platform | Status |
 |---|---|
 | YouTube (video upload) | Automated (needs one-time OAuth setup, see OPERATIONS) |
-| Instagram, Facebook, Threads | Assets and captions generated and attached to every run; automatic posting planned (Meta Graph API) |
+| Instagram Reels, Facebook Reels | Posted automatically after YouTube when the Meta secrets are set (see `docs/META_SETUP.md`); skipped otherwise |
+| Threads | Assets and captions generated and attached to every run; automatic posting planned |
 | WhatsApp Channel | No public posting API exists. Ready-to-send text and image are in each run's `outbox` artifact |
 | YouTube Community posts | YouTube offers no API for these. Ready-to-paste text is in the `outbox` artifact |
