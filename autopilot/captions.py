@@ -59,7 +59,7 @@ def text_posts(item: Item) -> dict[str, str]:
     numbered = "\n".join(f"{n}. {p}" for n, p in enumerate(item.points, start=1))
     question = f"Question: {item.question}" if item.question else ""
     tags = " ".join("#" + t for t in _hashtags(item, 5))
-    full = "\n\n".join(x for x in (item.hook, numbered, _sources(item), disclaimer, question, f"Follow {handle} for a new lesson every day.", tags) if x)
+    full = "\n\n".join(x for x in (item.hook, numbered, _sources(item), disclaimer, question, f"Follow {handle} to snack smart, daily.", tags) if x)
 
     # Threads: 500 characters max. Drop detail until it fits, never cut mid-sentence.
     threads = ""

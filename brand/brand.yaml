@@ -4,22 +4,22 @@
 # colours, fonts, handles or CTAs.
 # ============================================================================
 brand:
-  name: "Curio Daily"
-  short_name: "C"               # monogram letter(s) shown if brand/logo.png is absent
-  handle: "@curiodaily"         # use the same handle on every platform
-  tagline: "One real thing worth learning, every day."
+  name: "Mind Snacks"
+  short_name: "M"               # monogram letter(s) shown if brand/logo.png is absent
+  handle: "@MindSnacks"         # use the same handle on every platform
+  tagline: "Snack smart. Daily."
   # Drop a square transparent PNG at brand/logo.png to replace the monogram.
 
 colors:
-  ink: "#0F1830"                # dark text on accent
+  ink: "#1B1437"                # dark text on accent
   text: "#FFFFFF"
   text_muted: "#D9D9EB"
-  accent: "#FFC43D"             # master accent: logo, footer, progress bar
+  accent: "#FFD23F"             # master accent: logo, footer, progress bar
 
-fonts:                          # Poppins, SIL Open Font License (see brand/fonts/OFL.txt)
-  bold: "brand/fonts/Poppins-Bold.ttf"
-  semibold: "brand/fonts/Poppins-SemiBold.ttf"
-  regular: "brand/fonts/Poppins-Regular.ttf"
+fonts:                          # Fredoka (titles) + Nunito (body), SIL Open Font License (see brand/fonts/OFL-*.txt)
+  bold: "brand/fonts/Fredoka-Bold.ttf"
+  semibold: "brand/fonts/Fredoka-SemiBold.ttf"
+  regular: "brand/fonts/Nunito-Regular.ttf"
 
 # Every topic gets its own colour world so the feed has variety, but the
 # layout, fonts, logo and footer never change, so the brand stays uniform.
@@ -63,12 +63,12 @@ topics:
 # Closing lines. One is picked per item (deterministically) so videos end
 # consistently but not identically.
 cta_lines:
-  - "Follow for one new thing to learn every day."
-  - "Save this, and follow for a new lesson every day."
+  - "Follow for a new snack for your brain every day."
+  - "Save this, and snack smart with us every day."
   - "Share this with someone who loves learning."
 
 # Appended to every caption on every platform.
-caption_footer: "Follow {handle} for a new lesson every day."
+caption_footer: "Follow {handle} to snack smart, daily."
 base_hashtags: ["shorts", "learn"]
 
 video:

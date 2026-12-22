@@ -1,0 +1,18 @@
+MIND SNACKS BRAND GUIDE
+Tagline: Snack smart. Daily.
+Handle: @MindSnacks (backup @MindSnacksDaily)
+
+Colours
+  Snack yellow #FFD23F  main colour
+  Midnight ink #1B1437  text, backgrounds
+  Bite coral   #FF5A36  highlights, buttons
+  Fresh mint   #3DDC97  reveals, correct answers
+
+Fonts (free, Google Fonts): Fredoka Bold for titles, thumbnails and captions; Nunito for body text.
+
+Where each file goes in YouTube Studio > Customization > Branding
+  profile-picture-800x800.png  -> Picture
+  channel-banner-2560x1440.png -> Banner image (text sits inside the safe area)
+  watermark-150x150.png        -> Video watermark (display: entire video)
+  description.txt              -> Basic info > Description
+  thumbnail-template-*.png     -> starting designs for custom thumbnails

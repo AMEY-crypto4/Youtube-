@@ -278,7 +278,7 @@ def render_brand_sheet(items: list[Item], out: Path) -> Path:
         d.rounded_rectangle((x, 230, x + 190, 330), 14, fill=hex_rgb(col), outline=(255, 255, 255), width=2)
         d.text((x + 95, 355), f"{name}\n{col}", font=_font("regular", 24), fill=hex_rgb(b["colors"]["text_muted"]), anchor="ma", align="center")
         x += 220
-    d.text((80, 470), "Poppins Bold / SemiBold / Regular", font=_font("bold", 40), fill=hex_rgb(b["colors"]["accent"]))
+    d.text((80, 470), "Fredoka Bold / SemiBold + Nunito Regular", font=_font("bold", 40), fill=hex_rgb(b["colors"]["accent"]))
     # one sample post per topic
     by_topic: dict[str, Item] = {}
     for it in items:
