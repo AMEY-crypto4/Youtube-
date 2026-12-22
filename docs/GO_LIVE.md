@@ -40,3 +40,7 @@ Needs YouTube Partner Program eligibility (1,000 subscribers plus 4,000 watch ho
 
 ## Daily routine once live
 Nothing on most days. Weekly: check the Action runs and `status` runway, approve more drafts, look at the manager's insights tab and ask Claude for more of what performs.
+
+## Video formats and rollout order
+- Five formats, planned per topic in `brand/brand.yaml` (`style_plan`): **tf** (True-or-false quiz, 3-2-1 countdown, mint TRUE reveal), **number** (giant hero number opens), **list** (numbered snacks, faster pace), **quote** (dark quote card, slower pace), **standard**. Override one item with `style:` in its YAML. Voice speed, motion (push-in or pull-out) and layout differ by format. The image posts still use one layout.
+- `manifest.json` has a `rank` per item (1 = post first) and its `style`. Rank is a judgement, not data: broad-appeal curiosity topics (animals, space, body, history, tech) score highest, then psychology, then money, Stoic quotes and AI tips; items with a hard number and a short hook get a bonus; the order then avoids repeating a topic or format back to back. Re-rank from real view stats once you have them (manager Insights).

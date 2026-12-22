@@ -76,6 +76,10 @@
         "failed"
       ]
     },
+    "style": {
+      "type": "string",
+      "enum": ["standard", "tf", "number", "list", "quote"]
+    },
     "published_on": {
       "type": "string"
     },

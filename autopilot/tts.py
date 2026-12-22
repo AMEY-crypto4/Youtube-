@@ -104,12 +104,12 @@ def _silent(text: str, out: Path) -> None:
     )
 
 
-def synth(text: str, backend: str = "edge", attempts: int = 6) -> Path:
+def synth(text: str, backend: str = "edge", attempts: int = 6, speed: float = 1.0) -> Path:
     """Return an mp3 for `text`, from cache when available."""
     video = config.brand()["video"]
     voice, rate = video["voice"], video["rate"]
     if backend == "kokoro":
-        voice, rate = video["kokoro_voice"], str(video.get("kokoro_speed", 1.0))
+        voice, rate = video["kokoro_voice"], str(round(float(video.get("kokoro_speed", 1.0)) * speed, 3))
     key = hashlib.sha1(f"{backend}|{voice}|{rate}|{text}".encode()).hexdigest()[:16]
     out = config.CACHE_DIR / "tts" / f"{key}.mp3"
     if out.exists() and out.stat().st_size > 0:

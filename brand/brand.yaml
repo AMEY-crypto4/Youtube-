@@ -14,7 +14,9 @@ colors:
   ink: "#1B1437"                # dark text on accent
   text: "#FFFFFF"
   text_muted: "#D9D9EB"
-  accent: "#FFD23F"             # master accent: logo, footer, progress bar
+  accent: "#FFD23F"
+  coral: "#FF5A36"              # quiz pills, highlights
+  mint: "#3DDC97"               # reveals, correct answers             # master accent: logo, footer, progress bar
 
 # Subtle handle watermark on every video frame, post and slide, top right, clear of the text.
 watermark:
@@ -65,6 +67,32 @@ topics:
     requires_sources: true
     hashtags: ["stoicism", "motivation", "mindset", "philosophy"]
     disclaimer: ""
+
+# How each topic is told. Items cycle through the list in id order, so a topic never repeats the
+# same format back to back. Formats: standard, tf (true/false quiz), number, list, quote.
+style_plan:
+  facts: [tf, number, standard]
+  psychology: [list, standard]
+  money: [list, number]
+  ai-tools: [list, standard]
+  motivation: [quote]
+
+# Rollout order (first ~90 days). Score by subtopic: broad-appeal "wow" curiosity first, practical tips
+# later. This is a judgement from common Shorts patterns, NOT measured data: re-order from real stats
+# (manager Insights) once the channel has views.
+rollout_scores:
+  Animals: 5
+  Space: 5
+  Human Body: 4
+  History: 4
+  Tech: 4
+  Geography: 3
+  Biases: 3
+  Habits: 3
+  Memory: 3
+  Money: 2
+  Stoicism: 2
+  default: 2
 
 # Closing lines. One is picked per item (deterministically) so videos end
 # consistently but not identically.
