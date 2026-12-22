@@ -1,0 +1,8 @@
+# Playlists group items. `items` are picked by hand in the manager; `topic` / `tag` add items automatically.
+playlists:
+  - id: animal-facts
+    title: Amazing Animal Facts
+    description: Weird and wonderful things about animals.
+    topic: facts
+    tag: animals
+    items: []

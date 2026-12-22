@@ -335,6 +335,49 @@ def _studio_preview(args) -> int:
     return 0
 
 
+def cmd_manage(args) -> int:
+    import json as _json
+
+    from . import manager, manager_ui
+
+    items = content.load_all()
+    if args.action == "serve":
+        manager_ui.serve(args.port, open_browser=not args.no_browser)
+    elif args.action == "export-html":
+        print("wrote", manager_ui.export_html(Path(args.file or config.OUT_DIR / "manager" / "index.html")))
+    elif args.action == "apply":
+        if not args.file:
+            print("give the changes file: manage apply my-changes.json")
+            return 1
+        try:
+            done = manager.apply_changes(_json.loads(Path(args.file).read_text(encoding="utf-8"))["changes"])
+        except (manager.ManagerError, KeyError, ValueError) as exc:
+            print("nothing applied:", exc)
+            return 1
+        print("\n".join(done) or "no changes")
+    elif args.action == "plan":
+        plan = manager.build_plan(items)
+        for d in plan["days_list"][: args.days]:
+            v, im = d["video"], d["image"]
+            print(d["date"], d["weekday"][:3], "|", v and f"{v['id']} ({v['status']})", "|", im and f"{im['id']} ({im['status']})")
+        print(f"{plan['unique_videos']} different videos for {plan['days']} days, {plan['approved_slots']}/{plan['filled']} slots approved")
+    elif args.action == "manifest":
+        plan = manager.build_plan(items)
+        out = Path(args.file or config.OUT_DIR / "upload-manifest.csv")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        rows = manager.manifest(plan, items, approved_only=not args.include_drafts)
+        out.write_text(manager.manifest_csv(rows), encoding="utf-8")
+        print("wrote", out, f"({len(rows)} rows)")
+    elif args.action == "import-stats":
+        print("imported", manager.import_stats(Path(args.file).read_text(encoding="utf-8"), items), "rows")
+    elif args.action == "insights":
+        ins = manager.insights(items)
+        print(ins["note"])
+        for t in ins["topics"]:
+            print(f"{t['label']:<20}{t['posts']:>4} posts {t['avg_views']:>9} avg views  -> make {t['suggested_new']} next")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="autopilot", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -375,6 +418,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--force", action="store_true", help="run even if something already published today")
     s.add_argument("--backend", default="edge", choices=["edge", "silent"])
     s.set_defaults(fn=cmd_run_daily)
+    s = sub.add_parser("manage", help="content manager: serve the web app, plan, manifest, insights")
+    s.add_argument("action", choices=["serve", "export-html", "apply", "plan", "manifest", "import-stats", "insights"])
+    s.add_argument("file", nargs="?")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--no-browser", action="store_true")
+    s.add_argument("--days", type=int, default=14, help="plan: how many days to print")
+    s.add_argument("--include-drafts", action="store_true", help="manifest: include unapproved items")
+    s.set_defaults(fn=cmd_manage)
     st = sub.add_parser("studio", help="bulk create / edit / render / preview content")
     st.set_defaults(fn=cmd_studio)
     ss = st.add_subparsers(dest="studio_cmd", required=True)
