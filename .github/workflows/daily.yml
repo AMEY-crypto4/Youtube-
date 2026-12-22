@@ -32,7 +32,7 @@ jobs:
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}       # private (default) | unlisted | public
       PUBLISH_TZ: ${{ vars.PUBLISH_TZ }}       # e.g. Asia/Kolkata (default UTC)
       TTS_VOICE: ${{ vars.TTS_VOICE }}
-      TTS_BACKEND: ${{ vars.TTS_BACKEND }}     # edge (default, unofficial) | azure (official, needs the two secrets below)
+      TTS_BACKEND: ${{ vars.TTS_BACKEND }}     # kokoro (default, free, local) | edge (unofficial) | azure (official)
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
       PUBLISH_KILL: ${{ vars.PUBLISH_KILL }}   # set to 1 to stop all uploads instantly (or add config/KILL_SWITCH)
@@ -47,6 +47,11 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -r requirements.txt -c requirements.lock
+      - name: Cache the local voice model (about 350 MB, downloaded once)
+        uses: actions/cache@v4
+        with:
+          path: .cache/kokoro
+          key: kokoro-model-v1
 
       - name: Health check (fails fast on bad config, kill switch state, unfinished upload)
         env:

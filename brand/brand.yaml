@@ -81,6 +81,8 @@ video:
   width: 1080
   height: 1920
   fps: 30
+  kokoro_voice: "af_heart"                   # default engine: Kokoro-82M, female American English
+  kokoro_speed: 1.0
   voice: "en-US-AvaMultilingualNeural"   # overridden by TTS_VOICE env var if set
   rate: "+0%"
   pad_seconds: 0.45                          # pause after each spoken line

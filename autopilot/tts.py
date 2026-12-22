@@ -1,5 +1,6 @@
-"""Text-to-speech. `edge-tts` is free but UNOFFICIAL (Microsoft has not licensed it for commercial use),
-so use it for previews only; set TTS_BACKEND=azure (official Azure AI Speech) for monetised channels.
+"""Text-to-speech. Default `kokoro`: local Kokoro-82M, Apache 2.0, free and fine for commercial use.
+`edge-tts` is free but UNOFFICIAL (Microsoft has not licensed it for commercial use): previews only.
+`azure` is the official Azure AI Speech service (free tier).
 Every call retries with backoff and results are cached on disk."""
 from __future__ import annotations
 
@@ -54,6 +55,45 @@ def _azure(text: str, out: Path, voice: str, rate: str) -> None:
     out.write_bytes(resp.content)
 
 
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+KOKORO_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
+_kokoro = None
+
+
+def _kokoro_engine():
+    """Local Kokoro-82M (Apache 2.0, runs offline, free for commercial use). Model files (~350 MB)
+    are downloaded once from the kokoro-onnx GitHub release into .cache/kokoro."""
+    global _kokoro
+    if _kokoro is None:
+        import requests
+        from kokoro_onnx import Kokoro
+
+        folder = config.CACHE_DIR / "kokoro"
+        folder.mkdir(parents=True, exist_ok=True)
+        for name in KOKORO_FILES:
+            path = folder / name
+            if not path.exists() or path.stat().st_size == 0:
+                tmp = path.with_suffix(".part")
+                with requests.get(KOKORO_URL + name, stream=True, timeout=120) as r:
+                    r.raise_for_status()
+                    with tmp.open("wb") as fh:
+                        for chunk in r.iter_content(1 << 20):
+                            fh.write(chunk)
+                tmp.replace(path)
+        _kokoro = Kokoro(str(folder / KOKORO_FILES[0]), str(folder / KOKORO_FILES[1]))
+    return _kokoro
+
+
+def _kokoro_synth(text: str, out: Path, voice: str, speed: float) -> None:
+    import soundfile as sf
+
+    samples, rate = _kokoro_engine().create(text, voice=voice, speed=speed, lang="en-us")
+    wav = out.with_suffix(".wav")
+    sf.write(str(wav), samples, rate)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ar", "24000", "-c:a", "libmp3lame", "-q:a", "3", str(out)], check=True)
+    wav.unlink(missing_ok=True)
+
+
 def _silent(text: str, out: Path) -> None:
     """Placeholder audio used only for tests and dry layout checks, never for publishing."""
     secs = max(1.5, len(text.split()) / 2.6)
@@ -68,6 +108,8 @@ def synth(text: str, backend: str = "edge", attempts: int = 6) -> Path:
     """Return an mp3 for `text`, from cache when available."""
     video = config.brand()["video"]
     voice, rate = video["voice"], video["rate"]
+    if backend == "kokoro":
+        voice, rate = video["kokoro_voice"], str(video.get("kokoro_speed", 1.0))
     key = hashlib.sha1(f"{backend}|{voice}|{rate}|{text}".encode()).hexdigest()[:16]
     out = config.CACHE_DIR / "tts" / f"{key}.mp3"
     if out.exists() and out.stat().st_size > 0:
@@ -75,6 +117,9 @@ def synth(text: str, backend: str = "edge", attempts: int = 6) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     if backend == "silent":
         _silent(text, out)
+        return out
+    if backend == "kokoro":
+        _kokoro_synth(text, out, voice, float(rate))
         return out
     last: Exception | None = None
     for attempt in range(attempts):
