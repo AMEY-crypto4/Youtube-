@@ -32,6 +32,13 @@ def pick_next(items: list[Item], day: date) -> Item | None:
     """Oldest approved item for today's scheduled topic; falls back to any approved item
     so a gap in one topic never means a missed day."""
     approved = sorted((i for i in items if i.status == "approved"), key=lambda i: i.id)
+    # An item the owner pinned to this day in the content manager wins (if it is approved).
+    from . import manager
+
+    pinned = manager.pins().get(day.isoformat(), {}).get("video")
+    for item in approved:
+        if item.id == pinned:
+            return item
     wanted = topic_for(day)
     for item in approved:
         if item.topic == wanted:

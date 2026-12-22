@@ -126,3 +126,16 @@ Quota: the default 10,000 units a day allows about 6 uploads (1,600 units each).
 | **Input checks** | Bad YAML, bad `--date`, bad `YT_PRIVACY`, bad `PUBLISH_TZ`, over-long or `<>` titles, oversize/over-long video are rejected with a clear message. Item and log writes are atomic. |
 | **Health** | `python -m autopilot doctor` runs before every daily publish and weekly (`health.yml`, also runs `pip-audit`). |
 | **Dependencies** | `requirements.lock` pins every package; CI installs with it and runs `pip-audit`. Dependabot proposes updates weekly. Regenerate the lock with `pip freeze > requirements.lock` in a clean venv. |
+
+## Content manager (no command line needed)
+
+Double-click `Start Content Manager.command` (Mac) or `Start Content Manager.bat` (Windows). A page opens with:
+**Library** (every post, filter by topic/status/playlist), **Review** (tick drafts and approve them), **Playlists**,
+**Calendar** (90 days, one video and one image post per day, swap any day), **Upload** (bulk upload plan and CSV manifest),
+**Insights** (topic ranking from view counts) and **Settings** (post time, time zone). Nothing is uploaded from it.
+
+- Command line equivalents: `python -m autopilot manage serve | plan | manifest | insights | import-stats FILE | export-html | apply FILE`.
+- `manage export-html` makes a read-only copy; decisions made there download as `my-changes.json`, applied with `manage apply my-changes.json`.
+- Playlists: `config/playlists.yaml`. Pins and settings: `data/pins.yaml`, `config/manager.yaml`. View counts: `data/analytics.csv`.
+- Default post time is 21:00 India time (15:30 UTC) for a worldwide audience; change it in Settings.
+- YouTube's free API quota allows only a few uploads a day, so a bulk upload is planned as daily batches (Upload tab) with each video scheduled for its future date.

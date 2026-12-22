@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content manager</title>
+<style>
+:root{--ink:#111;--bg:#f6f5fb;--card:#fff;--accent:#ffc43d;--muted:#6b6b80;--line:#e3e1ee;--ok:#1a9d5c;--warn:#c77700}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header .sp{flex:1}
+nav button{background:none;border:0;color:#ddd;font:inherit;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--accent);color:#111;font-weight:600}
+main{padding:20px;max-width:1300px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button.b{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.b.p{background:var(--ink);color:#fff;border-color:var(--ink)}button.b.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+.tile img{width:100%;display:block;background:#ddd;aspect-ratio:4/5;object-fit:cover}
+.tile .t{padding:8px 10px;font-size:13px}.tile.sel{outline:3px solid var(--accent)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#eee;font-weight:600}
+.badge.approved{background:#d6f5e4;color:#0b6b3a}.badge.draft{background:#fff0cf;color:#8a5600}.badge.published{background:#dde6ff;color:#2a3f9d}.badge.failed{background:#ffd9d9;color:#9d1a1a}
+.tile .chk{position:absolute;top:8px;left:8px;width:20px;height:20px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.day{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.slot{font-size:13px;border-left:4px solid var(--line);padding-left:8px}.slot small{color:var(--muted);display:block}
+.bar{height:10px;border-radius:5px;background:var(--accent);min-width:2px}
+#pending{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--accent);padding:10px 20px;display:none;gap:12px;align-items:center;z-index:9}
+.muted{color:var(--muted)}.warn{color:var(--warn)}dialog{border:0;border-radius:14px;max-width:640px;width:92%;padding:20px}
+</style></head><body>
+<header><h1 id="bn">Content manager</h1>
+<nav id="nav"></nav><span class="sp"></span><span id="mode" class="muted" style="color:#bbb"></span></header>
+<main id="main"></main>
+<div id="pending"><b id="pc"></b><span class="sp" style="flex:1"></span><button class="b" id="discard">Discard</button><button class="b g" id="save"></button></div>
+<dialog id="dlg"></dialog>
+<script>/*BOOT*/</script>
+<script>
+const B = window.BOOT; let D = B.data, tab = 'library', pending = [], sel = new Set();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS = [['library','Library'],['review','Review'],['playlists','Playlists'],['calendar','Calendar'],['upload','Upload'],['insights','Insights'],['settings','Settings']];
+const thumb = id => B.live ? `/thumbs/${id}.jpg` : `thumbs/${id}.jpg`;
+const topicLabel = t => D.topics[t]?.label || t;
+const byId = id => D.items.find(i => i.id === id);
+
+async function load(){ const r = await fetch('/api/snapshot'); D = await r.json(); }
+function css(){ const c = D.brand.colors; const r = document.documentElement.style; r.setProperty('--accent', c.accent); r.setProperty('--ink', c.ink); }
+async function post(url, body){
+  const r = await fetch(url, {method:'POST', headers:{'X-Token':B.token,'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json(); if(!j.ok) throw new Error(j.error || 'failed'); D = j.snapshot; return j;
+}
+function change(c){ pending.push(c); render(); }
+function pendingBar(){
+  const p = $('#pending'); p.style.display = pending.length ? 'flex' : 'none';
+  $('#pc').textContent = pending.length + ' change' + (pending.length>1?'s':'') + ' waiting';
+  $('#save').textContent = B.live ? 'Save changes' : 'Download changes file';
+}
+$('#discard').onclick = () => { pending = []; render(); };
+$('#save').onclick = async () => {
+  if(B.live){ try{ await post('/api/apply', {changes:pending}); pending = []; render(); }catch(e){ alert(e.message); } }
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({changes:pending},null,1)],{type:'application/json'})); a.download = 'my-changes.json'; a.click(); }
+};
+function nav(){ $('#nav').innerHTML = TABS.map(([k,l]) => `<button class="${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); }); }
+// effective status after pending (un)approvals
+function status(i){ let s = i.status; for(const c of pending){ if(c.ids?.includes(i.id)){ if(c.op==='approve' && s==='draft') s='approved'; if(c.op==='unapprove' && s==='approved') s='draft'; } } return s; }
+const badge = s => `<span class="badge ${s}">${s}</span>`;
+
+function library(){
+  const q = ($('#q')?.value||'').toLowerCase(), t = $('#ft')?.value||'', s = $('#fs')?.value||'', pl = $('#fp')?.value||'';
+  const list = D.items.filter(i => (!t||i.topic===t) && (!s||status(i)===s) && (!pl||i.playlists.includes(pl)) && (!q||(i.hook+i.subtopic+i.tags.join(' ')).toLowerCase().includes(q)));
+  const counts = ['draft','approved','published'].map(k => `${D.items.filter(i=>status(i)===k).length} ${k}`).join(' · ');
+  return `<div class="card"><div class="row"><b>${D.items.length} items</b><span class="muted">${counts}</span></div>
+  <div class="row"><input id="q" placeholder="Search…" value="${esc($('#q')?.value||'')}">
+  <select id="ft"><option value="">All topics</option>${Object.keys(D.topics).map(k=>`<option value="${k}" ${k===t?'selected':''}>${esc(topicLabel(k))}</option>`).join('')}</select>
+  <select id="fs"><option value="">Any status</option>${['draft','approved','published','failed'].map(k=>`<option ${k===s?'selected':''}>${k}</option>`).join('')}</select>
+  <select id="fp"><option value="">Any playlist</option>${D.playlists.map(p=>`<option value="${p.id}" ${p.id===pl?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div></div>
+  <div class="grid">${list.map(i=>tile(i)).join('')||'<p class="muted">Nothing matches.</p>'}</div>`;
+}
+function tile(i, check){
+  const s = status(i);
+  return `<div class="tile ${sel.has(i.id)?'sel':''}" data-id="${i.id}">${check?`<input class="chk" type="checkbox" ${sel.has(i.id)?'checked':''} data-chk="${i.id}">`:''}
+  <img loading="lazy" src="${thumb(i.id)}" alt=""><div class="t">${badge(s)} <span class="muted">${esc(topicLabel(i.topic))}</span><br>${esc(i.hook)}${i.views?`<br><small class="muted">${i.views.toLocaleString()} views</small>`:''}</div></div>`;
+}
+function openItem(id){
+  const i = byId(id), s = status(i);
+  $('#dlg').innerHTML = `<h3>${esc(i.hook)}</h3><p>${badge(s)} ${esc(topicLabel(i.topic))} · ${esc(i.subtopic)} · formats: ${i.formats.join(', ')}</p>
+  <ol>${i.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+  <p class="muted"><b>Sources:</b> ${i.sources.map(esc).join('; ')||'none'}</p><p class="muted"><b>Question:</b> ${esc(i.question)}</p>
+  <p><b>Playlists:</b> ${D.playlists.map(p=>`<label style="margin-right:10px"><input type="checkbox" data-pl="${p.id}" ${p.members.includes(i.id)?'checked':''} ${p.topic||p.tag?'':''}> ${esc(p.title)}</label>`).join('')||'<span class="muted">none yet</span>'}</p>
+  <div class="row">${s==='draft'?'<button class="b g" id="ap">Approve</button>':''}${s==='approved'?'<button class="b" id="un">Move back to draft</button>':''}<button class="b" id="cl">Close</button></div>`;
+  $('#dlg').showModal();
+  $('#cl').onclick = () => $('#dlg').close();
+  $('#ap')?.addEventListener('click', () => { $('#dlg').close(); change({op:'approve', ids:[id]}); });
+  $('#un')?.addEventListener('click', () => { $('#dlg').close(); change({op:'unapprove', ids:[id]}); });
+  $('#dlg').querySelectorAll('[data-pl]').forEach(c => c.onchange = () => {
+    const p = D.playlists.find(x => x.id === c.dataset.pl); const items = new Set(p.items || []);
+    c.checked ? items.add(id) : items.delete(id);
+    p.items = [...items]; p.members = c.checked ? [...new Set([...p.members, id])] : p.members.filter(x => x !== id);
+    change({op:'playlist_save', playlist:{id:p.id,title:p.title,description:p.description,topic:p.topic,tag:p.tag,items:p.items}});
+  });
+}
+function review(){
+  const drafts = D.items.filter(i => status(i)==='draft');
+  return `<div class="card"><b>${drafts.length} drafts waiting for you.</b> <span class="muted">Check each fact and its source, then tick the ones you approve. Nothing posts until you approve it.</span>
+  <div class="row" style="margin-top:10px"><button class="b" id="all">Select all</button><button class="b" id="none">Select none</button><button class="b g" id="appr">Approve selected (${[...sel].filter(x=>drafts.some(d=>d.id===x)).length})</button></div></div>
+  <div class="grid">${drafts.map(i=>tile(i,true)).join('')}</div>`;
+}
+function playlists(){
+  return `<div class="card"><div class="row"><button class="b p" id="newpl">+ New playlist</button><span class="muted">Items join a playlist by hand (open any item) or by a topic/tag rule.</span></div></div>` +
+  D.playlists.map(p => `<div class="card"><div class="row"><b>${esc(p.title)}</b><span class="muted">${p.members.length} items${p.topic?` · topic: ${esc(topicLabel(p.topic))}`:''}${p.tag?` · tag: ${esc(p.tag)}`:''}</span><span style="flex:1"></span><button class="b" data-edit="${p.id}">Edit</button><button class="b" data-del="${p.id}">Delete</button></div>
+  <p class="muted">${esc(p.description)}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${p.members.slice(0,12).map(id=>`<div class="tile" data-id="${id}"><img src="${thumb(id)}" alt=""></div>`).join('')}</div></div>`).join('');
+}
+function plDialog(p){
+  p = p || {id:'',title:'',description:'',topic:'',tag:'',items:[]};
+  $('#dlg').innerHTML = `<h3>${p.id?'Edit':'New'} playlist</h3><div class="row"><input id="pt" placeholder="Title" value="${esc(p.title)}" style="flex:1"></div>
+  <div class="row"><textarea id="pd" placeholder="Description" style="flex:1" rows="2">${esc(p.description)}</textarea></div>
+  <div class="row"><select id="ptopic"><option value="">Any topic (hand-picked only)</option>${Object.keys(D.topics).map(k=>`<option value="${k}" ${k===p.topic?'selected':''}>${esc(topicLabel(k))}</option>`).join('')}</select><input id="ptag" placeholder="tag rule (optional)" value="${esc(p.tag||'')}"></div>
+  <div class="row"><button class="b p" id="ok">Save</button><button class="b" id="cl">Cancel</button></div>`;
+  $('#dlg').showModal(); $('#cl').onclick = () => $('#dlg').close();
+  $('#ok').onclick = () => { const title = $('#pt').value.trim(); if(!title) return;
+    const id = p.id || title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    $('#dlg').close(); change({op:'playlist_save', playlist:{id,title,description:$('#pd').value,topic:$('#ptopic').value,tag:$('#ptag').value,items:p.items}}); };
+}
+function calendar(){
+  const P = D.plan; const warn = P.shortfall ? `<p class="warn">⚠ Only ${P.unique_videos} different videos for ${P.days} days; ${P.repeated_videos} days repeat an earlier one. More content is needed.</p>` : '';
+  const slot = (s, kind, d) => !s ? `<div class="slot muted">— empty —</div>` : `<div class="slot" style="border-color:${D.topics[s.topic]?.accent}" data-open="${s.id}">${badge(s.status)} ${s.pinned?'📌':''} ${esc(s.hook)}<small>${esc(topicLabel(s.topic))} · ${s.at.slice(11,16)} · ${s.platforms.join(', ')}</small>
+    <select data-pin="${d}|${kind}" style="margin-top:4px;max-width:100%"><option value="">swap…</option>${D.items.filter(i=>i.status!=='published'&&i.formats.includes(kind==='video'?'short':'post')).map(i=>`<option value="${i.id}">${esc(i.id)}</option>`).join('')}</select></div>`;
+  return `<div class="card"><b>${P.start} → ${P.days} days</b> <span class="muted">· ${P.approved_slots}/${P.filled} slots approved · one video and one image post a day</span>${warn}</div>
+  <div class="card">${P.days_list.map(d => `<div class="day"><div><b>${d.date.slice(5)}</b><br><span class="muted">${d.weekday.slice(0,3)}</span></div>${slot(d.video,'video',d.date)}${slot(d.image,'image',d.date)}</div>`).join('')}</div>`;
+}
+function upload(){
+  const bt = D.batches;
+  return `<div class="card"><b>Bulk upload plan</b><p class="muted">Only <b>approved</b> items are included. YouTube limits how many uploads its free API allows per day, so videos go up in batches of ${D.settings.upload_batch_per_day}, each scheduled for its future date. Nothing is uploaded from this screen.</p>
+  <div class="row">${B.live?'<a class="b p" style="text-decoration:none" href="/manifest.csv" download="upload-manifest.csv">Download upload manifest (CSV)</a>':'<span class="muted">Open the live manager to download the manifest.</span>'}</div></div>
+  <div class="card"><b>${bt.length} daily upload batches</b><table><tr><th>Batch</th><th>Videos</th></tr>${bt.map(b=>`<tr><td>${b.batch}</td><td>${b.items.map(esc).join(', ')}</td></tr>`).join('')||'<tr><td colspan=2 class="muted">Approve some items first.</td></tr>'}</table></div>`;
+}
+function insights(){
+  const I = D.insights;
+  const imp = B.live ? `<div class="card"><b>Import view counts</b><p class="muted">Paste a CSV with columns <code>item_id, views</code> (optional: date, platform, likes, comments, shares).</p><textarea id="csv" rows="4" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button class="b p" id="imp">Import</button></div></div>` : '';
+  if(!I.has_data) return `<div class="card"><b>Most viewed topics</b><p class="muted">${esc(I.note)}</p></div>${imp}`;
+  const max = Math.max(...I.topics.map(t=>t.score));
+  return `<div class="card"><b>Most viewed topics</b><p class="muted">${esc(I.note)}</p><table><tr><th>Topic</th><th>Posts</th><th>Avg views</th><th>Score</th><th>Make this many next (of ${I.batch})</th></tr>
+  ${I.topics.map(t=>`<tr><td>${esc(t.label)}</td><td>${t.posts}</td><td>${t.avg_views.toLocaleString()}</td><td><div class="bar" style="width:${Math.round(180*t.score/max)}px"></div></td><td><b>${t.suggested_new}</b></td></tr>`).join('')}</table></div>
+  <div class="card"><b>Best subtopics</b><table>${I.subtopics.map(s=>`<tr><td>${esc(s.subtopic)}</td><td>${esc(topicLabel(s.topic))}</td><td>${s.avg_views.toLocaleString()} avg views</td></tr>`).join('')}</table></div>${imp}`;
+}
+function settings(){
+  const s = D.settings;
+  return `<div class="card"><b>Posting settings</b><div class="row" style="margin-top:10px"><label>Time <input id="st" type="time" value="${s.post_time}"></label>
+  <label>Time zone <input id="stz" value="${esc(s.timezone)}"></label><label>Image after video (min) <input id="so" type="number" value="${s.image_offset_minutes}" style="width:80px"></label>
+  <label>Plan days <input id="sd" type="number" value="${s.plan_days}" style="width:80px"></label><label>Uploads per day <input id="sb" type="number" value="${s.upload_batch_per_day}" style="width:80px"></label>
+  <button class="b p" id="sv">Save settings</button></div><p class="muted">Default 21:00 India time = 15:30 UTC, which lands in the US morning, Europe afternoon and India evening for a worldwide audience.</p></div>`;
+}
+const VIEWS = {library, review, playlists, calendar, upload, insights, settings};
+function render(){
+  css(); $('#bn').textContent = D.brand.name + ' · content manager'; $('#mode').textContent = B.live ? 'live' : 'read-only snapshot';
+  nav(); const keep = {q:$('#q')?.value}; $('#main').innerHTML = VIEWS[tab](); if(tab==='library' && keep.q) { /* restored via value attr */ }
+  pendingBar(); bind();
+}
+function bind(){
+  const m = $('#main');
+  ['q','ft','fs','fp'].forEach(id => { const e = $('#'+id); if(e) e.oninput = e.onchange = () => { const pos = e.selectionStart; const v = e.id; render(); const n = $('#'+v); if(n && n.focus){ n.focus(); try{n.setSelectionRange(pos,pos)}catch(_){} } }; });
+  m.querySelectorAll('.tile').forEach(t => t.onclick = ev => { if(ev.target.dataset.chk !== undefined) return; openItem(t.dataset.id); });
+  m.querySelectorAll('[data-chk]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.chk) : sel.delete(c.dataset.chk); render(); });
+  $('#all') && ($('#all').onclick = () => { D.items.filter(i=>status(i)==='draft').forEach(i=>sel.add(i.id)); render(); });
+  $('#none') && ($('#none').onclick = () => { sel.clear(); render(); });
+  $('#appr') && ($('#appr').onclick = () => { const ids = [...sel].filter(x => status(byId(x))==='draft'); if(ids.length){ sel.clear(); change({op:'approve', ids}); } });
+  $('#newpl') && ($('#newpl').onclick = () => plDialog());
+  m.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => plDialog(D.playlists.find(p=>p.id===b.dataset.edit)));
+  m.querySelectorAll('[data-del]').forEach(b => b.onclick = () => change({op:'playlist_delete', id:b.dataset.del}));
+  m.querySelectorAll('[data-open]').forEach(e => e.onclick = ev => { if(ev.target.tagName!=='SELECT') openItem(e.dataset.open); });
+  m.querySelectorAll('[data-pin]').forEach(s => s.onchange = () => { if(!s.value) return; const [date,kind] = s.dataset.pin.split('|'); change({op:'pin', date, kind, item_id:s.value}); });
+  $('#imp') && ($('#imp').onclick = async () => { try{ const j = await post('/api/stats',{csv:$('#csv').value}); alert(j.done.join('\n')); render(); }catch(e){ alert(e.message); } });
+  $('#sv') && ($('#sv').onclick = () => change({op:'settings', settings:{post_time:$('#st').value,timezone:$('#stz').value,image_offset_minutes:+$('#so').value,plan_days:+$('#sd').value,upload_batch_per_day:+$('#sb').value}}));
+}
+(async () => { if(B.live) await load(); render(); })();
+</script></body></html>

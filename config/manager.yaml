@@ -1,0 +1,12 @@
+# Content manager settings. Change these from the Settings tab or edit here.
+timezone: "Asia/Kolkata"
+post_time: "21:00"          # local time the daily video goes out (15:30 UTC: US morning, Europe afternoon, India evening)
+image_offset_minutes: 60    # the image post goes out this long after the video
+plan_days: 90
+# Where each kind of post goes. YouTube has no API for image posts, so images go to Instagram + Facebook.
+platforms:
+  video: [youtube, instagram, facebook]
+  image: [instagram, facebook]
+# YouTube's default API quota allows only a handful of uploads per day (about 6).
+# Bulk uploads are therefore split into batches of this size, each scheduled for its future date.
+upload_batch_per_day: 5
